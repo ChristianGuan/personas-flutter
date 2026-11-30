@@ -1,0 +1,11 @@
+{
+  "tests": 14,
+  "exportJson": true,
+  "importJson": true,
+  "localPersistence": true,
+  "mobileWidth": 375,
+  "noHorizontalOverflow": true,
+  "externalRequests": [],
+  "pageErrors": [],
+  "scope": "Chromium local file, synthetic test data"
+}
