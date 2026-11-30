@@ -4,6 +4,8 @@ import 'package:flutter/material.dart' hide SearchController;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'native_bridge.dart';
+import 'album_period.dart';
+import 'processing_time.dart';
 import 'search_controller.dart';
 import 'photo_widgets.dart';
 import 'app_theme.dart';
@@ -779,6 +781,7 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
               ),
             ),
 
+          if (c.album != null) section(AlbumPeriod(controller: c)),
           if (c.photos.isNotEmpty)
             section(
               Text(
@@ -842,7 +845,12 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
             section(HalladinPanel(child: contextSummary())),
           if (c.analysing) ...[
             section(
-              ScanProgress(processed: c.processed, total: c.photos.length),
+              Column(
+                children: [
+                  ScanProgress(processed: c.processed, total: c.photos.length),
+                  ProcessingTime(controller: c),
+                ],
+              ),
             ),
           ],
           section(

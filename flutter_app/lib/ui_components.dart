@@ -481,6 +481,8 @@ class _ScanProgressState extends State<ScanProgress> {
             backgroundColor: colors.onPrimaryContainer.withValues(alpha: .12),
           ),
           const SizedBox(height: 10),
+          if (total > 0)
+            Text('${(100 * processed / total).clamp(0, 100).floor()} %'),
           Text(
             estimate,
             style: Theme.of(
@@ -1631,7 +1633,8 @@ class _ScanSpeedShimmerState extends State<ScanSpeedShimmer>
       controller.value = 0;
     } else {
       timer = Timer.periodic(const Duration(seconds: 7), (_) {
-        if (mounted && TickerMode.valuesOf(context).enabled) controller.forward(from: 0);
+        if (mounted && TickerMode.valuesOf(context).enabled)
+          controller.forward(from: 0);
       });
     }
   }
@@ -2051,7 +2054,8 @@ class _HalladinMenuLauncherState extends State<HalladinMenuLauncher>
       return;
     }
     timer = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (mounted && TickerMode.valuesOf(context).enabled) controller.forward(from: 0);
+      if (mounted && TickerMode.valuesOf(context).enabled)
+        controller.forward(from: 0);
     });
   }
 

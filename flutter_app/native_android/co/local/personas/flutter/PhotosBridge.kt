@@ -122,7 +122,7 @@ class PhotosBridge(private val activity: MainActivity,messenger: BinaryMessenger
                 photoAccessPrefs.edit().putBoolean("asked",true).apply()
                 try {activity.requestAccess()} catch(e: Exception) {accessRequest=null;throw e}
             }
-            "albumPhotos" -> async(result) {albums.photos(key(call.argument<String>("id")!!)).map(Uri::toString)}
+            "albumPhotos" -> async(result) {albums.photos(key(call.argument<String>("id")!!), call.argument<Number>("fromMs")?.toLong(), call.argument<Number>("untilMs")?.toLong()).map(Uri::toString)}
             "reference" -> {
                 check(job?.isActive!=true && !runtime.active)
                 val id=call.argument<String>("id")!!

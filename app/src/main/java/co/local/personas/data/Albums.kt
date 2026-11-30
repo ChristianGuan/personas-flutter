@@ -57,10 +57,17 @@ class MediaStoreAlbums(private val context: Context): AlbumSource {
         }
         grouped.values.toList()
     }
-    override suspend fun photos(key: AlbumKey): List<Uri> = withContext(Dispatchers.IO) {
+    override suspend fun photos(key: AlbumKey): List<Uri> = photos(key, null, null)
+    suspend fun photos(key: AlbumKey, fromMs: Long?, untilMs: Long?): List<Uri> = withContext(Dispatchers.IO) {
+        require(fromMs == null || untilMs == null || fromMs < untilMs)
+        val captured = "COALESCE(NULLIF(${MediaStore.Images.Media.DATE_TAKEN}, 0), ${MediaStore.Images.Media.DATE_ADDED} * 1000)"
+        val clauses = mutableListOf("${MediaStore.Images.Media.BUCKET_ID} = ?")
+        val arguments = mutableListOf(key.bucketId)
+        fromMs?.let { clauses.add("$captured >= CAST(? AS INTEGER)"); arguments.add(it.toString()) }
+        untilMs?.let { clauses.add("$captured < CAST(? AS INTEGER)"); arguments.add(it.toString()) }
         val collection=MediaStore.Images.Media.getContentUri(key.volume)
         val result=mutableListOf<Uri>()
-        val cursor=context.contentResolver.query(collection,arrayOf(MediaStore.Images.Media._ID),"${MediaStore.Images.Media.BUCKET_ID} = ?",arrayOf(key.bucketId),"${MediaStore.Images.Media.DATE_ADDED} DESC, ${MediaStore.Images.Media._ID} DESC")
+        val cursor=context.contentResolver.query(collection,arrayOf(MediaStore.Images.Media._ID),clauses.joinToString(" AND "),arguments.toTypedArray(),"${MediaStore.Images.Media.DATE_ADDED} DESC, ${MediaStore.Images.Media._ID} DESC")
             ?: error("No se pudo abrir el álbum")
         cursor.use {
             while(it.moveToNext()) {

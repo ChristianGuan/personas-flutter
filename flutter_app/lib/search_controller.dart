@@ -35,6 +35,8 @@ class SearchController extends ChangeNotifier {
   final AnalyticsSink? analytics;
   Stopwatch? _searchClock, _presentationClock;
   Stopwatch? _cancelClock;
+  Stopwatch? _processingClock;
+  Duration? get processingElapsed => _processingClock?.elapsed;
   int? _timeToCancelMs;
   Map<String, Object> _nativeDiagnostics = {};
   String? _searchId;
@@ -145,6 +147,27 @@ class SearchController extends ChangeNotifier {
   List<String> photos = [], incoming = [];
   List<Album> albums = [];
   Album? album;
+  DateTime? fromDate, untilDate;
+  Json _albumArguments(String id) => {
+    'id': id,
+    if (fromDate != null) 'fromMs': fromDate!.millisecondsSinceEpoch,
+    if (untilDate != null) 'untilMs': untilDate!.millisecondsSinceEpoch,
+  };
+
+  Future<void> filterAlbum(DateTime? from, DateTime? until) async {
+    if (_disposed || blocked || loadingAlbums || album == null) return;
+    if (from != null && until != null && !from.isBefore(until)) return;
+    final oldFrom = fromDate, oldUntil = untilDate;
+    fromDate = from;
+    untilDate = until;
+    final generation = _libraryGeneration + 1;
+    await selectAlbum(album!);
+    if (!_disposed && generation == _libraryGeneration && libraryError) {
+      fromDate = oldFrom;
+      untilDate = oldUntil;
+    }
+  }
+
   String access = 'none', platform = '', message = '';
   bool photoAccessAsked = true, _requestingPhotoAccess = false;
   String backgroundMode = '';
@@ -162,13 +185,18 @@ class SearchController extends ChangeNotifier {
       libraryError = false;
   int processed = 0, skipped = 0;
   final List<Review> reviews = [];
+  final Set<String> _photoIds = {}, _reviewedIds = {};
   final Set<String> selected = {};
   final Map<String, bool> _feedback = {};
   List<String> get results =>
       reviews.where((r) => r.accepted).map((r) => r.id).toList();
   List<Review> get pending => reviews.where((r) => r.pending).toList();
   bool get canSearch =>
-      chosen != null && photos.isNotEmpty && !blocked && !loadingAlbums;
+      chosen != null &&
+      photos.isNotEmpty &&
+      !blocked &&
+      !loadingAlbums &&
+      !libraryError;
   bool get analysing => busy && page == StepPage.analysis;
   SearchController(this.bridge, {this.analytics});
 
@@ -181,6 +209,7 @@ class SearchController extends ChangeNotifier {
             'No se pudo completar la acción. Vuelve a intentarlo.')
       : 'No se pudo completar la acción. Revisa el acceso y vuelve a intentarlo.';
   void _resetResults() {
+    _processingClock = null;
     _cancelClock = null;
     _timeToCancelMs = null;
     _nativeDiagnostics = {};
@@ -196,6 +225,10 @@ class SearchController extends ChangeNotifier {
     reviewSent = false;
     rating = null;
     reviews.clear();
+    _reviewedIds.clear();
+    _photoIds
+      ..clear()
+      ..addAll(photos);
     selected.clear();
     processed = 0;
     skipped = 0;
@@ -262,7 +295,7 @@ class SearchController extends ChangeNotifier {
     } else if (event['type'] == 'photo') {
       if (cancelling && !_replaying) return;
       final id = event['id'] as String;
-      if (!photos.contains(id) || reviews.any((r) => r.id == id)) return;
+      if (!_photoIds.contains(id) || !_reviewedIds.add(id)) return;
       var outcome = event['outcome'] as String;
       final key = event['key'] as String?;
       if (outcome != 'unreadable' &&
@@ -274,6 +307,7 @@ class SearchController extends ChangeNotifier {
       processed = reviews.length;
       if (outcome == 'unreadable') skipped++;
     } else if (event['type'] == 'done') {
+      _processingClock?.stop();
       final diagnostics = event['diagnostics'];
       if (diagnostics is Map) {
         for (final key in [
@@ -401,6 +435,12 @@ class SearchController extends ChangeNotifier {
         album = context['album'] == null
             ? null
             : Album.fromJson(context['album']);
+        fromDate = context['fromMs'] is int
+            ? DateTime.fromMillisecondsSinceEpoch(context['fromMs'])
+            : null;
+        untilDate = context['untilMs'] is int
+            ? DateTime.fromMillisecondsSinceEpoch(context['untilMs'])
+            : null;
         searchReference = context['reference'] == null
             ? null
             : Reference.fromJson(context['reference']);
@@ -472,6 +512,8 @@ class SearchController extends ChangeNotifier {
     if (_searchId != null) 'analyticsSetupMs': _setupMs,
     'photos': photos,
     'album': album?.toJson(),
+    'fromMs': fromDate?.millisecondsSinceEpoch,
+    'untilMs': untilDate?.millisecondsSinceEpoch,
     'reference': (reference ?? searchReference)?.toJson(),
     'chosen': (chosen ?? searchFace)?.toJson(),
     'examples': examples
@@ -659,8 +701,11 @@ class SearchController extends ChangeNotifier {
     if (blocked || ids.isEmpty) return;
     ++_libraryGeneration;
     loadingAlbums = false;
+    libraryError = false;
     photos = {...(album == null ? photos : <String>[]), ...ids}.toList();
     album = null;
+    fromDate = null;
+    untilDate = null;
     _resetResults();
     message =
         '${photos.length} fotos preparadas. Puedes añadir más o iniciar la búsqueda.';
@@ -669,9 +714,12 @@ class SearchController extends ChangeNotifier {
 
   void clearPhotos() {
     if (blocked) return;
+    libraryError = false;
     ++_libraryGeneration;
     photos = [];
     album = null;
+    fromDate = null;
+    untilDate = null;
     loadingAlbums = false;
     _resetResults();
     _changed();
@@ -708,7 +756,8 @@ class SearchController extends ChangeNotifier {
           : restored == null
           ? <String>[]
           : List<String>.from(
-              await bridge.call('albumPhotos', {'id': restored.id}) ?? [],
+              await bridge.call('albumPhotos', _albumArguments(restored.id)) ??
+                  [],
             );
       if (generation != _libraryGeneration || _disposed) return;
       access = nextAccess;
@@ -724,6 +773,8 @@ class SearchController extends ChangeNotifier {
         message = _error(e);
         if (previous != null) {
           album = null;
+          fromDate = null;
+          untilDate = null;
           photos = [];
           _resetResults();
         }
@@ -753,13 +804,19 @@ class SearchController extends ChangeNotifier {
   }
 
   Future<void> selectAlbum(Album value) async {
-    if (blocked || loadingAlbums) return;
+    if (_disposed || blocked || loadingAlbums) return;
+    final previousFrom = fromDate, previousUntil = untilDate;
+    if (album?.id != value.id) {
+      fromDate = null;
+      untilDate = null;
+    }
     final generation = ++_libraryGeneration;
     loadingAlbums = true;
+    libraryError = false;
     _changed();
     try {
       final ids = List<String>.from(
-        await bridge.call('albumPhotos', {'id': value.id}) ?? [],
+        await bridge.call('albumPhotos', _albumArguments(value.id)) ?? [],
       );
       if (generation != _libraryGeneration || _disposed) return;
       album = value;
@@ -768,9 +825,10 @@ class SearchController extends ChangeNotifier {
       message = '${ids.length} fotos en ${value.name}.';
     } catch (e) {
       if (generation == _libraryGeneration) {
+        libraryError = true;
+        fromDate = previousFrom;
+        untilDate = previousUntil;
         message = _error(e);
-        album = null;
-        photos = [];
       }
     } finally {
       if (generation == _libraryGeneration && !_disposed) {
@@ -785,6 +843,7 @@ class SearchController extends ChangeNotifier {
     ++_libraryGeneration;
     _resetResults();
     final run = ++_run;
+    _processingClock = Stopwatch()..start();
     if (analytics?.enabled == true) {
       _searchId = randomUuid();
       _searchStartedAt = DateTime.now().millisecondsSinceEpoch;
@@ -815,6 +874,7 @@ class SearchController extends ChangeNotifier {
         page = StepPage.results;
         cancelling = false;
         message = 'Análisis cancelado.';
+        _processingClock?.stop();
         _finishAnalytics('search_cancelled');
         _changed();
         return;
@@ -838,6 +898,7 @@ class SearchController extends ChangeNotifier {
         cancelling = false;
         page = StepPage.results;
         message = _error(e);
+        _processingClock?.stop();
         _finishAnalytics('search_failed');
         _changed();
       }
@@ -980,7 +1041,10 @@ class SearchController extends ChangeNotifier {
     examples.clear();
     photos = [];
     album = null;
+    fromDate = null;
+    untilDate = null;
     albums = [];
+    libraryError = false;
     incoming = [];
     _feedback.clear();
     _resetResults();

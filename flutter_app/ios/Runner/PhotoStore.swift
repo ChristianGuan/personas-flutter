@@ -34,16 +34,20 @@ final class PhotoStore {
         }
         return ["access": access, "albums": output]
     }
-    private func assets(collection: PHAssetCollection) -> PHFetchResult<PHAsset> {
+    private func assets(collection: PHAssetCollection, fromMs: Double? = nil, untilMs: Double? = nil) -> PHFetchResult<PHAsset> {
         let options = PHFetchOptions(); options.predicate = NSPredicate(format: "mediaType = %d", PHAssetMediaType.image.rawValue)
+        var predicates = [options.predicate!]
+        if let fromMs = fromMs { predicates.append(NSPredicate(format: "creationDate >= %@", NSDate(timeIntervalSince1970: fromMs / 1000))) }
+        if let untilMs = untilMs { predicates.append(NSPredicate(format: "creationDate < %@", NSDate(timeIntervalSince1970: untilMs / 1000))) }
+        options.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
         options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
         return PHAsset.fetchAssets(in: collection, options: options)
     }
-    func albumPhotos(_ id: String) throws -> [String] {
+    func albumPhotos(_ id: String, fromMs: Double? = nil, untilMs: Double? = nil) throws -> [String] {
         guard access != "none", let collection = PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: [id], options: nil).firstObject else {
             throw photoError("No tenemos acceso a este álbum. Revisa el permiso o elige fotos individuales.")
         }
-        var result: [String] = []; assets(collection: collection).enumerateObjects { asset, _, _ in result.append("ph:" + asset.localIdentifier) }; return result
+        var result: [String] = []; assets(collection: collection, fromMs: fromMs, untilMs: untilMs).enumerateObjects { asset, _, _ in result.append("ph:" + asset.localIdentifier) }; return result
     }
     func ownedURL(_ id: String) throws -> URL {
         guard let url = URL(string: id), url.isFileURL,

@@ -102,7 +102,7 @@ final class PhotosBridge: NSObject, FlutterPlugin, FlutterStreamHandler, PHPicke
         case "requestAccess": PHPhotoLibrary.requestAuthorization(for: .readWrite) { _ in self.worker.async { self.reply(result, store.catalog()) } }
         case "albumPhotos":
             guard let id = args["id"] as? String else { fail(result, photoError("Álbum no válido.")); return }
-            worker.async { do { self.reply(result, try store.albumPhotos(id)) } catch { self.fail(result, error) } }
+            worker.async { do { self.reply(result, try store.albumPhotos(id, fromMs: (args["fromMs"] as? NSNumber)?.doubleValue, untilMs: (args["untilMs"] as? NSNumber)?.doubleValue)) } catch { self.fail(result, error) } }
         case "pick":
             guard pickerRequest == nil, operation == nil, let presenter = presenter,
                   !presenter.isBeingDismissed, !presenter.isBeingPresented else { fail(result, photoError("Termina la acción actual antes de abrir el selector.")); return }
