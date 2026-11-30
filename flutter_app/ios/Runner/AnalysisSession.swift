@@ -50,7 +50,7 @@ final class AnalysisSession {
         guard var final = value else { completion(); return }
         final["active"] = false; final["done"] = event
         io.async {
-            if let data = try? JSONSerialization.data(withJSONObject: final) { try? data.write(to: self.url, options: .atomic) }
+            if let data = try? JSONSerialization.data(withJSONObject: final) { try? data.write(to: self.url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
             DispatchQueue.main.async {
                 self.metadata?["active"] = false; self.metadata?["done"] = event
                 completion()
@@ -63,7 +63,7 @@ final class AnalysisSession {
     }
     private func save() {
         guard let value = value else { return }
-        io.async { if let data = try? JSONSerialization.data(withJSONObject: value) { try? data.write(to: self.url, options: .atomic) } }
+        io.async { if let data = try? JSONSerialization.data(withJSONObject: value) { try? data.write(to: self.url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
     }
     func clear() { revision += 1; metadata = nil; events = []; io.async { try? FileManager.default.removeItem(at: self.url) }; AnalysisNotifications.clear() }
 }
