@@ -1,0 +1,5 @@
+{
+  "deniedAccess": true,
+  "passed": true,
+  "scope": "actual PhotoStore on isolated iOS simulator, synthetic images only"
+}

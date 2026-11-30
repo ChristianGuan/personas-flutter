@@ -73,4 +73,33 @@ class AlbumPeriodTest {
             assertEquals(created.map { it.lastPathSegment }.toSet(), source.photos(album.key).map { it.lastPathSegment }.toSet())
         } finally { created.forEach { resolver.delete(it, null, null) } }
     }
+    @Test fun missingCaptureDateUsesMediaStoreAddedDate() = runBlocking {
+        assertTrue(Build.VERSION.SDK_INT >= 29)
+        assertTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk_gphone"))
+        val context=InstrumentationRegistry.getInstrumentation().targetContext
+        val resolver=context.contentResolver
+        val folder="${Environment.DIRECTORY_PICTURES}/HalladinMissingDate-${UUID.randomUUID()}/"
+        val uri=resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME,"no-exif.jpg")
+            put(MediaStore.Images.Media.MIME_TYPE,"image/jpeg")
+            put(MediaStore.Images.Media.RELATIVE_PATH,folder)
+        })!!
+        try {
+            val bitmap=Bitmap.createBitmap(8,8,Bitmap.Config.ARGB_8888)
+            try {resolver.openOutputStream(uri)!!.use {assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG,90,it))}} finally {bitmap.recycle()}
+            val path=resolver.query(uri,arrayOf(MediaStore.Images.Media.DATA),null,null,null)!!.use {assertTrue(it.moveToFirst());it.getString(0)}
+            val scanned=CountDownLatch(1)
+            MediaScannerConnection.scanFile(context,arrayOf(path),arrayOf("image/jpeg")){_,_->scanned.countDown()}
+            assertTrue(scanned.await(15,TimeUnit.SECONDS))
+            resolver.update(uri,ContentValues().apply {put(MediaStore.Images.Media.DATE_TAKEN,0L)},null,null)
+            val added=resolver.query(uri,arrayOf(MediaStore.Images.Media.DATE_TAKEN,MediaStore.Images.Media.DATE_ADDED),null,null,null)!!.use {
+                assertTrue(it.moveToFirst());assertEquals(0L,it.getLong(0));it.getLong(1)*1000
+            }
+            val source=MediaStoreAlbums(context)
+            val album=source.albums().single {it.name==folder.trimEnd('/').substringAfterLast('/')}
+            assertEquals(listOf(uri.lastPathSegment),source.photos(album.key,added,added+1000).map {it.lastPathSegment})
+            assertTrue(source.photos(album.key,added-1000,added).isEmpty())
+        } finally {resolver.delete(uri,null,null)}
+    }
+
 }

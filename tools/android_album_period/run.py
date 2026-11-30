@@ -49,5 +49,5 @@ if args.device:
  output = result.stdout + result.stderr
  print(output)
  (work / 'instrumentation.txt').write_text(output)
- if result.returncode != 0 or 'OK (1 test)' not in output or 'FAILURES' in output:
+ if result.returncode != 0 or 'OK (2 tests)' not in output or 'FAILURES' in output:
   raise SystemExit('Native date instrumentation failed or was skipped')

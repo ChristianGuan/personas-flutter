@@ -1,0 +1,12 @@
+{
+  "cleanup": "host removes exclusively created simulator",
+  "corruptRejected": true,
+  "emptyRange": true,
+  "filtered": 2,
+  "fullAlbumRestored": true,
+  "inclusiveStartExclusiveEnd": true,
+  "noExifDecode": true,
+  "passed": true,
+  "photos": 4,
+  "scope": "actual PhotoStore on isolated iOS simulator, synthetic images only"
+}
