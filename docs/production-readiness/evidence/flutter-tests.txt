@@ -1,0 +1,127 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 2.1.0 (2.2.0 available)
+  dbus 0.8.0 (0.8.1 available)
+  jni 1.1.1 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  native_toolchain_c 0.19.5 (0.19.6 available)
+  objective_c 9.6.2 (9.6.4 available)
+  sqflite 2.4.5 (2.4.6 available)
+  sqflite_android 2.4.5 (2.4.6 available)
+  sqflite_common 2.5.14 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqflite_darwin 2.4.4+1 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4 available)
+  sqlite3 3.8.0 (3.9.2 available)
+  synchronized 3.5.0 (3.6.1+1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+17 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/album_period_test.dart
+00:00 +0: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +2: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +3: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +4: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +5: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +6: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +7: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +8: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_shimmer_test.dart: scan note has periodic glint, reduced motion: false
+00:00 +9: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +10: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +11: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +12: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +13: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +14: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +15: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +16: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:00 +17: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:01 +18: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:01 +19: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:01 +20: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/results_menu_test.dart: repeat menu allows another person while preserving the photo set
+00:01 +21: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_privacy_widget_test.dart: consent is reachable from results, optional and scrollable on a small screen
+00:01 +22: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/scan_scroll_test.dart: scan card shows calibration beneath the progress bar
+00:01 +23: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_privacy_widget_test.dart: home disclosures explain the flow and require explicit consent at 200 percent text
+00:01 +24: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_privacy_widget_test.dart: home disclosures explain the flow and require explicit consent at 200 percent text
+00:01 +25: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_privacy_widget_test.dart: home disclosures explain the flow and require explicit consent at 200 percent text
+00:01 +26: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_privacy_widget_test.dart: home disclosures explain the flow and require explicit consent at 200 percent text
+00:02 +26 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_privacy_widget_test.dart: home disclosures explain the flow and require explicit consent at 200 percent text
+00:02 +27 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_transport_test.dart: production origin resolves each route once and rejects prefixes
+00:02 +28 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +29 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +30 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +31 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +32 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +33 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +34 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +35 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +36 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:02 +37 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +38 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +39 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +40 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +41 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +42 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +43 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +44 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +45 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +46 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +47 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +48 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +49 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +50 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +51 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +52 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +53 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +54 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +55 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +56 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +57 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +58 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +59 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: off on persists while offline then restarts with a new identity after deletion
+00:03 +60 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/lazy_photos_test.dart: 1000 results load only nearby thumbnails and reuse them on return
+00:03 +61 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/lazy_photos_test.dart: 1000 results load only nearby thumbnails and reuse them on return
+1000 photos: initial=25, after scroll=50, return=0 extra requests
+00:04 +62 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/lazy_photos_test.dart: 1000 results load only nearby thumbnails and reuse them on return
+00:04 +63 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/widget_test.dart: new search starts directly from results (matches: true)
+00:04 +64 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/widget_test.dart: new search starts directly from results (matches: true)
+00:04 +65 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +66 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +67 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +68 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +69 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +70 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +71 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +72 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +73 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +74 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +75 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +76 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +77 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +78 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +79 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +80 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +81 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +82 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +83 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: a pending restart can be cancelled before deletion is confirmed
+00:04 +84 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/widget_test.dart: dragging beyond the top does not reveal a blank gap (variant: TargetPlatform.android)
+00:04 +85 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: credential failure preserves the restart choice without a tight retry loop
+00:04 +86 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: credential failure preserves the restart choice without a tight retry loop
+00:04 +87 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: credential failure preserves the restart choice without a tight retry loop
+00:05 +88 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: credential failure preserves the restart choice without a tight retry loop
+00:05 +89 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: credential failure preserves the restart choice without a tight retry loop
+00:05 +90 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: credential failure preserves the restart choice without a tight retry loop
+00:05 +91 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: credential failure preserves the restart choice without a tight retry loop
+00:05 +92 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/widget_test.dart: home explains the flow and the primary action opens reference
+00:05 +93 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:05 +94 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:05 +95 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:05 +96 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:05 +97 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:05 +98 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:05 +99 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:06 +100 ~1: /Volumes/ADATA SC610/Archivos/Escritorio/IA_FOTOS/repos/personas-flutter/flutter_app/test/analytics_consent_reactivation_test.dart: the real consent switch can be rechecked while deletion is pending
+00:06 +101 ~1: All tests passed!

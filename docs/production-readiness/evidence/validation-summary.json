@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-30",
+  "flutterBaseline": {
+    "passed": 90,
+    "skipped": 1
+  },
+  "flutterFinal": {
+    "passed": 101,
+    "skipped": 1,
+    "analysis": "no issues"
+  },
+  "jvm": {
+    "passed": 33
+  },
+  "backend": {
+    "passed": 5,
+    "skipped": 0
+  },
+  "dashboard": {
+    "passed": 6
+  },
+  "toolingPython": {
+    "passed": 3
+  },
+  "nativeAlbumPeriod": {
+    "passed": 1,
+    "device": "emulator API36 arm64 16KB",
+    "package": "co.local.personas.qa.period",
+    "fixture": "4 synthetic JPEG with checked EXIF",
+    "checks": [
+      "full album",
+      "inclusive lower bound",
+      "exclusive upper bound",
+      "empty range",
+      "full album after filtering"
+    ]
+  },
+  "swift": "frontend parse only, not build or device QA",
+  "releaseAab": "not generated; P0 open",
+  "iosSnapshotTypecheck": "passed with external-service stubs; not full build"
+}

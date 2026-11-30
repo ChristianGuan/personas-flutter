@@ -1,0 +1,6 @@
+{"photos":100,"listMedianUs":40.5,"setMedianUs":47.5,"scope":"host_membership_only","samples":4}
+{"photos":500,"listMedianUs":703.5,"setMedianUs":92.5,"scope":"host_membership_only","samples":4}
+{"photos":1000,"listMedianUs":2620.5,"setMedianUs":62.0,"scope":"host_membership_only","samples":4}
+{"photos":5000,"listMedianUs":61409.0,"setMedianUs":168.5,"scope":"host_membership_only","samples":4}
+{"photos":10000,"listMedianUs":247359.5,"setMedianUs":351.0,"scope":"host_membership_only","samples":4}
+{"photos":20000,"listMedianUs":958679.0,"setMedianUs":828.5,"scope":"host_membership_only","samples":4}
