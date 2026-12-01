@@ -3,6 +3,7 @@ package co.local.personas.flutter
 import android.content.Context
 import android.app.ActivityManager
 import android.net.Uri
+import android.os.SystemClock
 import android.util.AtomicFile
 import co.local.personas.data.*
 import co.local.personas.domain.MatchDecision
@@ -20,6 +21,24 @@ internal suspend fun finishAnalysis(storage: CoroutineDispatcher,persist: ()->Un
     withContext(NonCancellable) {
         try {withContext(storage) {persist()}} finally {publish()}
     }
+}
+
+/** Preserve search results while making loss of restart recovery visible. */
+internal fun completionAfterPersistence(done: Map<String,Any?>,persisted: Boolean): Map<String,Any?> {
+    if(persisted)return done
+    val warning="No pudimos guardar esta búsqueda en el dispositivo. Los resultados siguen disponibles mientras la app permanezca abierta. Revisa el espacio libre antes de salir."
+    return done + ("error" to listOfNotNull(done["error"] as? String,warning).joinToString(" "))
+}
+
+/** Main-confined: at most one intermediate snapshot in flight, no queue of obsolete copies. */
+internal class CheckpointGate(private val intervalMs: Long=1000, private var lastStartMs: Long?=null) {
+    private var inFlight=false
+    init {require(intervalMs>=0)}
+    fun tryStart(nowMs: Long): Boolean {
+        if(inFlight || lastStartMs?.let {nowMs-it<intervalMs}==true)return false
+        inFlight=true;lastStartMs=nowMs;return true
+    }
+    fun finished() {inFlight=false}
 }
 
 /** Application-owned inference. Activities/channels may detach without stopping a search. */
@@ -52,6 +71,7 @@ class AnalysisRuntime internal constructor(private val context: Context) {
         var cancelling = false
         var cancelAt: Long? = null
         val diagnostics = mutableMapOf<String,Long>()
+        val checkpointGate=CheckpointGate(lastStartMs=SystemClock.elapsedRealtime())
     }
     val active get() = current?.active == true
     val cancelling get() = current?.cancelling == true
@@ -129,9 +149,12 @@ class AnalysisRuntime internal constructor(private val context: Context) {
                     val event = mapOf("type" to "photo", "runId" to run.id, "id" to id.toString(),
                         "outcome" to decision, "key" to found?.inputKey)
                     run.events.add(event); emit(event)
-                    if (run.events.size % 25 == 0) {
+                    if (run.events.size % 25 == 0 && run.checkpointGate.tryStart(SystemClock.elapsedRealtime())) {
                         val checkpoint = snapshot(run)
-                        scope.launch(storage) { persist(checkpoint) }
+                        scope.launch {
+                            try {withContext(storage) {persist(checkpoint)}}
+                            finally {run.checkpointGate.finished()}
+                        }
                     }
                 }
             } catch (_: CancellationException) { cancelled = true }
@@ -141,10 +164,12 @@ class AnalysisRuntime internal constructor(private val context: Context) {
                 val done = mapOf("type" to "done", "runId" to run.id, "cancelled" to cancelled, "diagnostics" to run.diagnostics.toMap(),
                     "error" to (run.interruption ?: failure))
                 val final = snapshot(run) + mapOf("active" to false, "done" to done)
-                finishAnalysis(storage,{persist(final)}) {
+                var persisted=false
+                finishAnalysis(storage,{persisted=persist(final)}) {
                     if (current === run) {
-                        run.done=done;run.active=false;job=null
-                        emit(done)
+                        val published=completionAfterPersistence(done,persisted)
+                        run.done=published;run.active=false;job=null
+                        emit(published)
                     }
                 }
             }
@@ -165,8 +190,9 @@ class AnalysisRuntime internal constructor(private val context: Context) {
             job = scope.launch {
                 val done = mapOf("type" to "done", "runId" to run.id, "cancelled" to true, "error" to reason)
                 val final = snapshot(run) + mapOf("active" to false, "done" to done)
-                finishAnalysis(storage,{persist(final)}) {
-                    if(current===run){run.active=false;run.done=done;job=null;emit(done)}
+                var persisted=false
+                finishAnalysis(storage,{persisted=persist(final)}) {
+                    if(current===run){val published=completionAfterPersistence(done,persisted);run.active=false;run.done=published;job=null;emit(published)}
                 }
             }
         }
@@ -191,13 +217,14 @@ class AnalysisRuntime internal constructor(private val context: Context) {
         withContext(storage) { synchronized(this@AnalysisRuntime) { file.delete() } }
         AnalysisService.removeCompletion(context)
     }
-    @Synchronized private fun persist(value: Map<String, Any?>) {
+    @Synchronized private fun persist(value: Map<String, Any?>): Boolean {
         var stream: java.io.FileOutputStream? = null
         try {
             stream = file.startWrite()
             stream.write(JSONObject(value).toString().toByteArray(Charsets.UTF_8))
             file.finishWrite(stream)
-        } catch (_: Exception) { stream?.let { file.failWrite(it) } }
+            return true
+        } catch (_: Exception) { stream?.let { runCatching {file.failWrite(it)} };return false }
     }
     private fun jsonValue(value: Any?): Any? = when (value) {
         JSONObject.NULL -> null

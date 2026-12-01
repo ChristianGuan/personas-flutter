@@ -9,7 +9,11 @@ def main():
     parser.add_argument('--fixture',required=True,type=Path,help='Public AT&T s01-01.png prepared in /tmp; packaged only in test APK')
     parser.add_argument('--allow-album',action='store_true',help='Explicitly allow profiling the inactive selection in a matching unminified .pruebas build')
     parser.add_argument('--device',help='Explicit adb serial; omit to build only')
-    parser.add_argument('--test',choices=['DetectorThroughputTest','MixedInferenceTest','PhotoReadOptimizationTest','OrtSfaceProbeTest','AlbumReadProfile','FilteringRegressionTest'],default='MixedInferenceTest')
+    parser.add_argument('--count',type=int,default=100)
+    parser.add_argument('--phase',choices=['all','restart'],default='all')
+    parser.add_argument('--profile',choices=['legacy','adaptive'],default='legacy')
+    parser.add_argument('--keep',action='store_true',help='Keep only dedicated harness packages for process-restart scenario')
+    parser.add_argument('--test',choices=['DetectorThroughputTest','MixedInferenceTest','PhotoReadOptimizationTest','OrtSfaceProbeTest','AlbumReadProfile','FilteringRegressionTest','PipelineReadinessTest','PipelineCriticalTest'],default='MixedInferenceTest')
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[2];out=root/'.tooling/android-scan-benchmark';project=out/'project';app=project/'app'
     fixture=args.fixture.resolve(strict=True)
@@ -45,7 +49,7 @@ include(":app")
     if args.test=='FilteringRegressionTest':
         shutil.copy2(root/'app/src/androidTest/java/co/local/personas/data/FilteringTest.kt',test_src/'FilteringTest.kt')
     assets=app/'src/androidTest/assets';assets.mkdir(parents=True,exist_ok=True);shutil.copy2(fixture,assets/'face.png')
-    if args.test=='FilteringRegressionTest':
+    if args.test in ['FilteringRegressionTest','PipelineReadinessTest']:
         qa=assets/'qa-filter';qa.mkdir(exist_ok=True)
         for photo in fixture.parent.glob('s??-??.png'):shutil.copy2(photo,qa/photo.name)
     (app/'src/main/AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="Halladin Scan Benchmark" android:allowBackup="false"/>'+ ('<instrumentation android:name="co.local.personas.speedbench.AlbumReadProfileInstrumentation" android:targetPackage="co.local.personas.pruebas"/>' if album else '')+'</manifest>')
@@ -89,14 +93,14 @@ dependencies {implementation("org.opencv:opencv:4.12.0");implementation("org.jet
             output=run(adb+['shell','am','instrument','-w','-e','localBenchmark','true','co.local.personas.speedbench/co.local.personas.speedbench.AlbumReadProfileInstrumentation'],'device-profile.log')
         else:
             run(adb+['install','-r','-t','--no-incremental',app/'build/outputs/apk/androidTest/debug/app-debug-androidTest.apk'],'install-tests.log')
-            output=run(adb+['shell','am','instrument','-w','-r','-e','class','co.local.personas.flutter.'+args.test,'-e','localBenchmark','true','-e','filterFixtures','qa-filter','-e','faceFixture','qa-filter/s01-01.png',packages[0]+'/androidx.test.runner.AndroidJUnitRunner'],'device-profile.log')
+            output=run(adb+['shell','am','instrument','-w','-r','-e','class','co.local.personas.flutter.'+args.test,'-e','localBenchmark','true','-e','count',str(args.count),'-e','phase',args.phase,'-e','profile',args.profile,'-e','filterFixtures','qa-filter','-e','faceFixture','qa-filter/s01-01.png',packages[0]+'/androidx.test.runner.AndroidJUnitRunner'],'device-profile.log')
         if ('INSTRUMENTATION_CODE: -1' if album else 'OK (1 test)') not in output:raise RuntimeError('Benchmark failed; see device-profile.log')
         if 'AssumptionViolatedException' in output or 'INSTRUMENTATION_STATUS_CODE: -4' in output:raise RuntimeError('Benchmark skipped; required fixtures missing')
         for line in output.splitlines():
             if ': metrics=' in line:
                 report=json.loads(line.split('metrics=',1)[1]);(out/'metrics.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
     finally:
-        for package in packages:
+        for package in ([] if args.keep else packages):
             subprocess.run(list(map(str,adb+['uninstall',package])),env=env,capture_output=True)
 
 if __name__=='__main__':main()

@@ -1,6 +1,7 @@
 package co.local.personas.data
 
 import android.content.Context
+import android.app.ActivityManager
 import android.os.SystemClock
 import android.graphics.Bitmap
 import android.graphics.RectF
@@ -21,8 +22,9 @@ import java.security.MessageDigest
 /** Optional local benchmark counters. Never stores pixels, vectors, paths or identifiers. */
 class FacePerformance {
     var conversionNs=0L; var fullDetectionNs=0L; var scaledDetectionNs=0L; var embeddingNs=0L
+    var comparisonNs=0L
     var detections=0; var embeddings=0
-    fun reset() {conversionNs=0;fullDetectionNs=0;scaledDetectionNs=0;embeddingNs=0;detections=0;embeddings=0}
+    fun reset() {comparisonNs=0;conversionNs=0;fullDetectionNs=0;scaledDetectionNs=0;embeddingNs=0;detections=0;embeddings=0}
 }
 class FoundFace(val bounds: RectF, val embedding: FloatArray)
 data class FaceMatch(val hasFaces: Boolean,val decision: MatchDecision,val computedEmbeddings: Int,val reusedDetections: Boolean=false,val inputKey: String?=null) {
@@ -42,19 +44,29 @@ interface FaceEngine {
 }
 
 // Llamar en un solo worker: las instancias nativas no se comparten concurrentemente.
-class OpenCvFaces(private val context: Context,private val cacheEnabled: Boolean=true,private val performance: FacePerformance?=null) : FaceEngine {
+class OpenCvFaces(private val context: Context,private val cacheEnabled: Boolean=true,private val performance: FacePerformance?=null,cache: AnalysisCache?=null,aliasLimit: Int?=null) : FaceEngine {
     private var detector: FaceDetectorYN? = null
     private var recognizer: FaceRecognizerSF? = null
-    private val cache=AnalysisCache()
+    private val cache=cache ?: run {
+        val manager=context.getSystemService(ActivityManager::class.java)
+        val memory=ActivityManager.MemoryInfo().also(manager::getMemoryInfo)
+        AnalysisCache.adaptive(Runtime.getRuntime().maxMemory(),manager.isLowRamDevice || memory.lowMemory)
+    }
+    private val aliasLimit=aliasLimit ?: this.cache.maxEntries
+    fun cacheDiagnostics() = cache.diagnostics()
     // Hints may be read by the IO producer; native cache and aliases stay on the worker.
     private val hints=ConcurrentHashMap.newKeySet<String>()
     private val encodedAliases=LinkedHashMap<String,String>(16,0.75f,true)
+    private val reverseAliases=HashMap<String,String>()
+    init {
+        this.cache.onRemoval={pixels -> reverseAliases.remove(pixels)?.let {encoded -> encodedAliases.remove(encoded);hints.remove(encoded)} }
+    }
     private fun alias(encoded: String?,pixels: String?) {
         if(encoded==null || pixels==null) return
-        encodedAliases[encoded]=pixels;hints.add(encoded)
-        while(encodedAliases.size>2048) {
+        encodedAliases[encoded]=pixels;reverseAliases[pixels]=encoded;hints.add(encoded)
+        while(encodedAliases.size>aliasLimit) {
             val iterator=encodedAliases.entries.iterator()
-            hints.remove(iterator.next().key);iterator.remove()
+            val removed=iterator.next();hints.remove(removed.key);reverseAliases.remove(removed.value);iterator.remove()
         }
     }
     override fun mayReuseEncoded(key: String)=hints.contains(key)
@@ -62,9 +74,13 @@ class OpenCvFaces(private val context: Context,private val cacheEnabled: Boolean
         val pixels=encodedAliases[key] ?: return null
         val photo=cache[pixels] ?: return null
         var best=-1f
-        for(vector in photo.embeddings) if(vector!=null) best=maxOf(best,references.bestScore(vector))
+        for(vector in photo.embeddings) if(vector!=null) best=maxOf(best,score(references,vector))
         if(Matching.decision(best)!=MatchDecision.MATCH && photo.embeddings.any {it==null}) return null
         return FaceMatch(photo.rows.isNotEmpty(),Matching.decision(best),0,true,pixels)
+    }
+    private fun score(references: PreparedReferences, vector: FloatArray): Float {
+        val started=if(performance!=null) SystemClock.elapsedRealtimeNanos() else 0L
+        return references.bestScore(vector).also { performance?.let { it.comparisonNs+=SystemClock.elapsedRealtimeNanos()-started } }
     }
     companion object {
         const val YUNET_HASH="8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
@@ -96,7 +112,7 @@ class OpenCvFaces(private val context: Context,private val cacheEnabled: Boolean
     // The user explicitly reviews these candidates; never use this looser score for album search.
     override fun analyzeReference(bitmap: Bitmap): List<FoundFace> = evaluate(bitmap,0.65f,null).faces
     override fun matchPrepared(bitmap: Bitmap,references: PreparedReferences,encodedKey: String?): FaceMatch = evaluate(bitmap,0.85f,references,encodedKey).match!!
-    override fun clearAnalysisCache() {cache.clear();encodedAliases.clear();hints.clear()}
+    override fun clearAnalysisCache() {cache.clear();encodedAliases.clear();reverseAliases.clear();hints.clear()}
     private data class Evaluation(val faces: List<FoundFace> = emptyList(),val match: FaceMatch?=null)
 
     private fun imageKey(bgr: Mat): String {
@@ -168,7 +184,7 @@ class OpenCvFaces(private val context: Context,private val cacheEnabled: Boolean
                 if(references!=null) {
                     var best=-1f
                     for(index in photo.rows.indices) {
-                        best=maxOf(best,references.bestScore(embedding(index)))
+                        best=maxOf(best,score(references,embedding(index)))
                         if(Matching.decision(best)==MatchDecision.MATCH)
                             return Evaluation(match=FaceMatch(true,MatchDecision.MATCH,computed,reused!=null,key))
                     }

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart' hide SearchController;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'native_bridge.dart';
 import 'album_period.dart';
 import 'processing_time.dart';
@@ -13,7 +15,13 @@ import 'ui_components.dart';
 import 'analytics/service.dart';
 import 'analytics/privacy_panel.dart';
 
-void main() => runApp(const PersonasApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (defaultTargetPlatform == TargetPlatform.android) {
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  }
+  runApp(const PersonasApp());
+}
 
 class PersonasApp extends StatelessWidget {
   final SearchController? controller;
@@ -29,10 +37,8 @@ class PersonasApp extends StatelessWidget {
     themeMode: ThemeMode.light,
     builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
-        systemNavigationBarColor: HalladinColors.ivory,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: child ?? const SizedBox.shrink(),
@@ -90,7 +96,9 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
     if (c.page == StepPage.results && previousPage != StepPage.results)
       scheduleResultsMenu();
     previousPage = c.page;
-    pendingSelection.retainAll(c.pending.map((review) => review.id));
+    if (pendingSelection.isNotEmpty) {
+      pendingSelection.retainAll(c.pending.map((review) => review.id));
+    }
     if (c.page != StepPage.results && c.page != StepPage.analysis) {
       showMatches = true;
       showPending = true;
@@ -1555,6 +1563,11 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
       appBar: c.page == StepPage.home
           ? null
           : AppBar(
+              systemOverlayStyle: const SystemUiOverlayStyle(
+                statusBarIconBrightness: Brightness.light,
+                statusBarBrightness: Brightness.dark,
+                systemNavigationBarIconBrightness: Brightness.dark,
+              ),
               backgroundColor: HalladinColors.night,
               toolbarHeight: c.page == StepPage.results ? 72 : null,
               automaticallyImplyLeading: false,

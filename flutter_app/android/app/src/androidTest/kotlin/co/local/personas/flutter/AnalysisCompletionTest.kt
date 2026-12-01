@@ -103,4 +103,28 @@ class AnalysisCompletionTest {
         }
     }
 
+    @Test fun realSnapshotWriteFailurePublishesWarningAndReleasesRun()=runBlocking {
+        val original=InstrumentationRegistry.getInstrumentation().targetContext
+        val blocker=File(original.cacheDir,"qa-storage-blocker").apply {writeText("not a directory")}
+        val context=object:ContextWrapper(original){override fun getCacheDir()=blocker}
+        val runtime=AnalysisRuntime(context)
+        val done=CompletableDeferred<Map<String,Any?>>()
+        val listener:(Map<String,Any?>)->Unit={if(it["type"]=="done")done.complete(it)}
+        try {
+            withContext(Dispatchers.Main.immediate){
+                runtime.observe(listener)
+                runtime.refs["fixture"]=listOf(FoundFace(RectF(),FloatArray(128){if(it==0)1f else 0f}))
+                runtime.prepare(3,listOf(Uri.parse("content://qa/not-read")),listOf("fixture:0"),emptyMap())
+                runtime.cancel(3)
+            }
+            val event=withTimeout(5000){done.await()}
+            assertEquals(true,event["cancelled"])
+            assertTrue((event["error"] as String).contains("espacio libre"))
+            assertFalse(runtime.active)
+        }finally {
+            withContext(Dispatchers.Main.immediate){runtime.detach(listener)}
+            runtime.worker.close();blocker.delete()
+        }
+    }
+
 }

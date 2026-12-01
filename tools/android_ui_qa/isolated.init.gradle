@@ -1,0 +1,7 @@
+gradle.beforeProject { p ->
+    if (p.name == 'app') {
+        p.afterEvaluate {
+            p.android.defaultConfig.applicationId = 'co.local.personas.qa.ui'
+        }
+    }
+}
