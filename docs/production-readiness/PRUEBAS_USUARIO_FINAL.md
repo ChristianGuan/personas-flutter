@@ -1,3 +1,5 @@
+> Candidato autorizado:1.0.0+21, co.local.personas. NO APROBADO PARA PRODUCCIÓN. Instálalo mediante Google Play Internal Testing como actualización de0.9.3+20. No desinstales la versión anterior. Registra resultados en FORMULARIO_QA.html y exportaJSON.
+
 # Pruebas del propietario — candidato interno
 
 No aprobado para producción hasta registrar resultados. Usa solo fotografías propias o consentidas; no adjuntes rostros al formulario. Conserva capturas/vídeos en tu dispositivo y registra referencias a ellos. Ejecuta primero P0; una prueba no ejecutada sigue pendiente. No desinstales la versión anterior para probar una actualización.
@@ -255,4 +257,3 @@ Abre `FORMULARIO_QA.html` en tu navegador. Funciona sin conexión, guarda result
 **Aprobación:** Sin regresión sistemática frente a0.9.3; precisión útil con negativos de otras personas revisados. Una foto correcta no demuestra una tasa global de aciertos.
 
 **Si falla:** P0: confusión sistemática entre personas; P1: omisiones aisladas o condiciones difíciles, evaluar alcance.
-

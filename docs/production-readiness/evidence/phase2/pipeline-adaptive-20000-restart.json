@@ -1,0 +1,51 @@
+{
+  "profile": "adaptive",
+  "count": 20000,
+  "phase": "restart",
+  "maxHeapBytes": 201326592,
+  "budgetBytes": 33554432,
+  "maxEntries": 43690,
+  "fixture": "unique transformed AT&T photos; synthetic load, not 20k independent photos",
+  "uiScope": "native main-looper delay; not Flutter frame timings",
+  "samples": [
+    {
+      "scenario": "F_actual_process_restart",
+      "photos": 20000,
+      "elapsedMs": 454182.010383,
+      "photosPerSecond": 44.03520954767564,
+      "firstMatchMs": null,
+      "cpuMs": 859199,
+      "peakPssKb": 226459,
+      "peakJavaBytes": 40561184,
+      "peakNativeBytes": 162742224,
+      "mainLooperMaxDelayMs": 8.724792,
+      "detectionMs": 48930.692198,
+      "embeddingMs": 389091.10206,
+      "comparisonMs": 275.569681,
+      "conversionMs": 1120.874235,
+      "detections": 20000,
+      "embeddingInferences": 38000,
+      "errors": 0,
+      "matches": 0,
+      "timers": {
+        "readMs": 5540,
+        "decodeMs": 1167,
+        "engineMs": 439239,
+        "cacheHits": 0,
+        "cacheMisses": 20000
+      },
+      "cache": {
+        "hits": 0,
+        "misses": 20000,
+        "evictions": 0,
+        "entries": 20000,
+        "reservedBytes": 29952000,
+        "peakReservedBytes": 29952000
+      },
+      "evictionsInScenario": 0,
+      "decisionDigest": "736e66db8135a326337c27396efc8c512342a89f9c843d15bb194d39ba583967"
+    }
+  ],
+  "hostScope": "emulator under development-host load; not a physical-device performance promise",
+  "appApkSha256": "71bb49295e7ca067008d4e1caf6801ac822dd21fc7b9c15ae9c8e1f12c31884d"
+}

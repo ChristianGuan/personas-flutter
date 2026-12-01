@@ -1,0 +1,67 @@
+{
+  "source": "AT&T Laboratories Cambridge; 20 calibration identities and 20 distinct evaluation identities; frontal low-resolution controlled data, not family albums",
+  "calibration": {
+    "1": {
+      "TP": 179,
+      "FP": 0,
+      "FN": 1,
+      "TN": 3420,
+      "reviewPositive": 1,
+      "reviewNegative": 9,
+      "previousTP": 180,
+      "previousFP": 9
+    },
+    "2": {
+      "TP": 159,
+      "FP": 0,
+      "FN": 1,
+      "TN": 3040,
+      "reviewPositive": 1,
+      "reviewNegative": 8,
+      "previousTP": 160,
+      "previousFP": 8
+    },
+    "4": {
+      "TP": 120,
+      "FP": 0,
+      "FN": 0,
+      "TN": 2280,
+      "reviewPositive": 0,
+      "reviewNegative": 9,
+      "previousTP": 120,
+      "previousFP": 9
+    }
+  },
+  "evaluation": {
+    "1": {
+      "TP": 179,
+      "FP": 0,
+      "FN": 1,
+      "TN": 3420,
+      "reviewPositive": 1,
+      "reviewNegative": 1,
+      "previousTP": 180,
+      "previousFP": 1
+    },
+    "2": {
+      "TP": 160,
+      "FP": 0,
+      "FN": 0,
+      "TN": 3040,
+      "reviewPositive": 0,
+      "reviewNegative": 1,
+      "previousTP": 160,
+      "previousFP": 1
+    },
+    "4": {
+      "TP": 120,
+      "FP": 0,
+      "FN": 0,
+      "TN": 2280,
+      "reviewPositive": 0,
+      "reviewNegative": 2,
+      "previousTP": 120,
+      "previousFP": 2
+    }
+  }
+}

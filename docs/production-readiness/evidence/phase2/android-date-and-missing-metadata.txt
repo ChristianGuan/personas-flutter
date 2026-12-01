@@ -4,5 +4,3 @@ co.local.personas.flutter.AlbumPeriodTest:..
 Time: 0.355
 
 OK (2 tests)
-
-

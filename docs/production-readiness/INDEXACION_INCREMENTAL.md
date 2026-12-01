@@ -1,7 +1,7 @@
-# Indexación incremental
+# Indexación incremental V1
 
-Estado: caché RAM existente, no índice facial persistente nuevo. Android AnalysisCache reserva memoria para embeddings aún no calculados y expulsa LRU. Claves basadas en contenido/pipeline evitan depender únicamente del ID del proveedor. Aliases codificados permiten saltar decode en un hit válido. Nuevas personas reutilizan representaciones existentes durante la sesión. No extrapolar esa capacidad a un álbum de 20000 fotos: el límite de 1024 puede anular hits al recorrerlo de nuevo.
+Decisión vigente: [ADR014](../decisions/014-cache-adaptativa-v1.md), caché Android de sesión adaptativa y acotada; no índice facial persistente. Sustituye el límite fijo1024, cuyo thrashing se confirmó hasta20k. B/C reutilizan100%de entradas en todos los conjuntos medidos; archivos nuevos se infieren y filtros reutilizan residentes. Reiniciar proceso produce cache fría deliberadamente.
 
-Decisión V1: no escribir embeddings sin cifrar para cumplir el requisito de velocidad. Un índice durable exige diseño, pruebas y validación de licencias/seguridad: SQLite para metadatos y blobs autenticados cifrados con clave en Keychain/Keystore; exclusión de backups; versión de pipeline/modelo; invalidación de contenido y permisos; cuota, poda y borrado verificable. Incorporar por selección explícita, nunca recorrer toda la galería automáticamente. No añadir dependencia hasta revisar compatibilidad y licencia.
+Presupuesto min(32MiB,heap/6), baja memoria min(8MiB,heap/16), contabilidad768B/foto+768B/rostro y aliases coherentes con expulsión. No todos los álbumes o dispositivos caben: muchos rostros/heap pequeño pueden producir expulsiones. No persistir embeddings sin cifrar. iOS mantiene caché actual y backlog separado.
 
-Pendiente P0 de aceptación de rendimiento: medir memoria/hits/tiempos en álbumes autorizados; decidir si segmentación más caché de sesión basta para V1. Implementación durable aplazada por riesgo; no declarar esa característica terminada. No enviar fotos ni vectores al backend.
+Resultados reproducibles en evidence/phase2/pipeline-comparison.{json,csv}; detalles, alternativas y límites en ADR014 e INFORME_RENDIMIENTO. Índice cifrado/híbrido es P2 salvo evidencia física que cambie la aceptación V1.

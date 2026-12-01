@@ -1,0 +1,52 @@
+{
+  "api35": {
+    "api": 35,
+    "resolution": "1080x2400",
+    "gestural": true,
+    "threeButton": true,
+    "textScale2": true,
+    "dateDialogAndKeyboardActionsVisible": true,
+    "processingCancelAboveNavigation": true,
+    "cancelledWithPartialMatches": 10,
+    "mediaStoreSearchProcessed": 3,
+    "mediaStoreMatches": 3,
+    "selectedImagesInSystemChooser": 3,
+    "externalSendPerformed": false,
+    "fixtureCleanup": "only Pictures/HalladinPhase2 synthetic MediaStore entries",
+    "largeTextMenuCornerClippingFound": true,
+    "fix": "uniform24dp corners in accessibleList; final screenshot checked on API36",
+    "scope": "actual Flutter profile UI and native bridge in own isolated emulator; not physical QA"
+  },
+  "api36": {
+    "kernelPageSize": 16384,
+    "resolutions": [
+      "1080x2400",
+      "720x1280"
+    ],
+    "gestural": true,
+    "threeButton": true,
+    "textScale2": true,
+    "largeTextMenuClippingFixedAndVisuallyChecked": true,
+    "dateDialogAndKeyboardActionsAboveIme": true,
+    "systemPhotoPickerOpened": true,
+    "actualReleaseLimitedGallery": {
+      "totalFixtures": 3,
+      "authorized": 1,
+      "visible": 1,
+      "processed": 1,
+      "matches": 1
+    },
+    "notificationPermissionDeniedWithoutBlockingScan": true,
+    "osRevokeExistingUrisReportedAsUnreadable": 3
+  },
+  "capturedImagesLocation": ".tooling/phase2-upgrade and .tooling/phase2-api36-*.png; retained locally, not committed because they contain authorized evaluation faces",
+  "beforeAfterComparison": "API35 large-text menu corner clipping versus fixed API36 menu at same1080x2400 plus720x1280; cross-API comparison, not a pixel-identical same-device golden",
+  "environmentLimitations": [
+    "First boot of fresh API36 AVD showed system_server ANRs under host load, not Halladin crashes; restarted own AVD with4cores and sequential inference; preserved in local logs",
+    "FrameTimings under emulator load do not demonstrate physical fluency; owner hardware tests required",
+    "A screenshot taken immediately after wm size showed old-frame cropping; definitive second-resolution capture taken after applying display settings and relaunching app",
+    "UiAutomator sometimes returned no root; helper now deletes its old XML to prevent stale-tree reuse; final visual checks used fresh screenshots"
+  ],
+  "externalSendPerformed": false,
+  "physicalDeviceUsed": false
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "real Flutter UI and native pipeline in profile QA package; emulator, unique synthetic load fixtures",
+  "writeBytes": 185028608,
+  "writeCalls": 10556,
+  "round": 2,
+  "elapsedMs": 18657,
+  "processed": 5000,
+  "total": 5000,
+  "matches": 0,
+  "skipped": 0,
+  "busy": false,
+  "frames": 243,
+  "frameTotalP95Ms": 120.653,
+  "framesOver32Ms": 234,
+  "maxRssBytes": 420519936,
+  "currentRssBytes": 362467328
+}

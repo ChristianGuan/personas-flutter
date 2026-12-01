@@ -1,0 +1,25 @@
+INSTRUMENTATION_STATUS: class=co.local.personas.flutter.PipelineCriticalTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+co.local.personas.flutter.PipelineCriticalTest:
+INSTRUMENTATION_STATUS: test=corruptMissingDeniedAndCancelledInputsDoNotPoisonThePipeline
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: metrics={"nativeCorruptAndMissingFiles":true,"fileDeletedDuringProcessing":true,"permissionExceptionContinues":true,"permissionScope":"injected SecurityException; OS revocation validated separately","processed":5,"visibleErrors":3,"validMatches":2,"cancelledAt":3,"lateEvents":0,"subsequentSearchWorks":true,"clearCacheEntries":0,"evictedAliasRemoved":true,"encodedVariantEvictsPreviousInTinyCache":true}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=co.local.personas.flutter.PipelineCriticalTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=corruptMissingDeniedAndCancelledInputsDoNotPoisonThePipeline
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 36.679
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

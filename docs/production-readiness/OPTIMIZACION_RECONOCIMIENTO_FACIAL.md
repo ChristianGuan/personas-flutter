@@ -1,3 +1,5 @@
+> Registro de fase1. El estado vigente, las mediciones y el candidato firmado están en [INFORME_FINAL_PRODUCCION](INFORME_FINAL_PRODUCCION.md), [INFORME_RENDIMIENTO](INFORME_RENDIMIENTO.md) y [ADR014](../decisions/014-cache-adaptativa-v1.md). Los pendientes históricos se sustituyen por esos documentos.
+
 # Optimización
 
 Se conserva YuNet/SFace y el pipeline de dos vistas, umbrales y dimensión de análisis existentes. No hay evidencia nueva para alterar precisión. BatchPhotoSearch ya limita lecturas/bitmaps y usa un consumidor nativo. No se añaden isolates al invocar recursos que pertenecen al worker nativo.

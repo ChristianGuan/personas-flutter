@@ -1,0 +1,21 @@
+{
+  "fromVersion": "0.9.3+20",
+  "toVersion": "1.0.0+21 final",
+  "finalApkSha256": "6dcbb6b2cba0156d485bc4074a4b3d72fc316e289548b803a97d8e52dfc3316e",
+  "finalAabSha256": "483fd3af800c0ddd7c0ec707c0c4db840a05f85305f730d1620256ae3fe27102",
+  "directFinal20to21Tested": true,
+  "method": "signed APK install-r, never uninstalled or wiped",
+  "history": "Original20 data preserved through intermediate21; own userdebug AVD permitted a controlled install-r-d back to signed20 before the final direct20to21 check",
+  "device": "own Halladin_Phase2_API35 emulator only",
+  "sameOriginalUploadCertificate": true,
+  "installationIdPreserved": true,
+  "consentPreserved": true,
+  "schemaVersion": 3,
+  "securePreferenceFileHashesUnchanged": true,
+  "outboxBefore": 2,
+  "outboxAfter": 3,
+  "existingQueuedEventIdsPreserved": true,
+  "original20QueuedEventIdsStillPresent": true,
+  "networkOfflineThroughout": true,
+  "limits": "Google Play App Signing may use a different distribution certificate; owner must verify update of the Play-installed version via Internal Testing"
+}

@@ -5,6 +5,7 @@ class UI:
   assert serial.startswith('emulator-');self.adb=['/Users/christianguantiva/Library/Android/sdk/platform-tools/adb','-s',serial]
  def run(self,*args):return subprocess.check_output([*self.adb,*map(str,args)],timeout=40)
  def dump(self):
+  self.run('shell','rm','-f','/sdcard/halladin-qa-ui.xml')
   self.run('shell','uiautomator','dump','/sdcard/halladin-qa-ui.xml')
   return E.fromstring(self.run('exec-out','cat','/sdcard/halladin-qa-ui.xml'))
  def texts(self):return [n.get('text') or n.get('content-desc') for n in self.dump().iter('node') if n.get('text') or n.get('content-desc')]

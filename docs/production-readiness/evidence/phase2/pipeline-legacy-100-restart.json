@@ -1,0 +1,49 @@
+{
+  "profile": "legacy",
+  "count": 100,
+  "phase": "restart",
+  "maxHeapBytes": 201326592,
+  "budgetBytes": 20971520,
+  "maxEntries": 1024,
+  "fixture": "unique transformed AT&T photos; synthetic load, not 20k independent photos",
+  "uiScope": "native main-looper delay; not Flutter frame timings",
+  "samples": [
+    {
+      "scenario": "F_actual_process_restart",
+      "photos": 100,
+      "elapsedMs": 1659.327126,
+      "photosPerSecond": 60.265392178009876,
+      "firstMatchMs": null,
+      "cpuMs": 3335,
+      "peakPssKb": 193011,
+      "peakJavaBytes": 15264288,
+      "peakNativeBytes": 157077744,
+      "mainLooperMaxDelayMs": 0.120291,
+      "detectionMs": 181.051631,
+      "embeddingMs": 1409.744961,
+      "comparisonMs": 4.648414,
+      "conversionMs": 4.546171,
+      "detections": 100,
+      "embeddingInferences": 190,
+      "errors": 0,
+      "matches": 0,
+      "timers": {
+        "readMs": 4,
+        "decodeMs": 5,
+        "engineMs": 1591,
+        "cacheHits": 0,
+        "cacheMisses": 100
+      },
+      "cache": {
+        "hits": 0,
+        "misses": 100,
+        "evictions": 0,
+        "entries": 100,
+        "reservedBytes": 73600,
+        "peakReservedBytes": 73600
+      },
+      "evictionsInScenario": 0,
+      "decisionDigest": "233a165dcef97a60dd31510c4fc2ff133cbb3a07ee97b68d7ee776c313c73ae6"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Building co.local.personas for simulator (ios)...
+Xcode build done.                                           97,5s
+✓ Built build/ios/iphonesimulator/Runner.app

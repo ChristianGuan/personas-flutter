@@ -1,0 +1,14 @@
+{
+  "artifacts": [
+    {
+      "artifact": "app-debug.apk",
+      "sha256": "e5ee437b4d8b98210df5f378670329dcfb30a67f3784da998a619f701d26c13a"
+    },
+    {
+      "artifact": "app-debug-androidTest.apk",
+      "sha256": "146c299f309f9c0d4f5e27f561b2e5e37a854743c6a513f4aed7c8146be9f76c"
+    }
+  ],
+  "policy": "legacy 1024 entries, 20 MiB, before adaptive change",
+  "scope": "independent native test packages; not release candidate"
+}

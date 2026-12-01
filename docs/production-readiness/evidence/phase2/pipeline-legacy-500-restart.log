@@ -1,0 +1,27 @@
+INSTRUMENTATION_STATUS: class=co.local.personas.flutter.PipelineReadinessTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+co.local.personas.flutter.PipelineReadinessTest:
+INSTRUMENTATION_STATUS: test=completePipeline
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: progress={"scenario":"F_actual_process_restart","photos":500,"elapsedMs":8210.233963,"photosPerSecond":60.89960435394233,"firstMatchMs":null,"cpuMs":16659,"peakPssKb":200989,"peakJavaBytes":16968224,"peakNativeBytes":162630080,"mainLooperMaxDelayMs":3.136583,"detectionMs":904.824958,"embeddingMs":7009.695324,"comparisonMs":13.820235,"conversionMs":21.616877,"detections":500,"embeddingInferences":950,"errors":0,"matches":0,"timers":{"readMs":5,"decodeMs":27,"engineMs":7875,"cacheHits":0,"cacheMisses":500},"cache":{"hits":0,"misses":500,"evictions":0,"entries":500,"reservedBytes":368000,"peakReservedBytes":368000},"evictionsInScenario":0,"decisionDigest":"41d84c3a555b86bb32f3e1026149b2543849dc236e665aef922205555fe29535"}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metrics={"profile":"legacy","count":500,"phase":"restart","maxHeapBytes":201326592,"budgetBytes":20971520,"maxEntries":1024,"fixture":"unique transformed AT&T photos; synthetic load, not 20k independent photos","uiScope":"native main-looper delay; not Flutter frame timings","samples":[{"scenario":"F_actual_process_restart","photos":500,"elapsedMs":8210.233963,"photosPerSecond":60.89960435394233,"firstMatchMs":null,"cpuMs":16659,"peakPssKb":200989,"peakJavaBytes":16968224,"peakNativeBytes":162630080,"mainLooperMaxDelayMs":3.136583,"detectionMs":904.824958,"embeddingMs":7009.695324,"comparisonMs":13.820235,"conversionMs":21.616877,"detections":500,"embeddingInferences":950,"errors":0,"matches":0,"timers":{"readMs":5,"decodeMs":27,"engineMs":7875,"cacheHits":0,"cacheMisses":500},"cache":{"hits":0,"misses":500,"evictions":0,"entries":500,"reservedBytes":368000,"peakReservedBytes":368000},"evictionsInScenario":0,"decisionDigest":"41d84c3a555b86bb32f3e1026149b2543849dc236e665aef922205555fe29535"}]}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=co.local.personas.flutter.PipelineReadinessTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=completePipeline
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 8.42
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

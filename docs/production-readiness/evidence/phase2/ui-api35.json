@@ -1,0 +1,18 @@
+{
+  "api": 35,
+  "resolution": "1080x2400",
+  "gestural": true,
+  "threeButton": true,
+  "textScale2": true,
+  "dateDialogAndKeyboardActionsVisible": true,
+  "processingCancelAboveNavigation": true,
+  "cancelledWithPartialMatches": 10,
+  "mediaStoreSearchProcessed": 3,
+  "mediaStoreMatches": 3,
+  "selectedImagesInSystemChooser": 3,
+  "externalSendPerformed": false,
+  "fixtureCleanup": "only Pictures/HalladinPhase2 synthetic MediaStore entries",
+  "largeTextMenuCornerClippingFound": true,
+  "fix": "uniform24dp corners in accessibleList; final screenshot checked on API36",
+  "scope": "actual Flutter profile UI and native bridge in own isolated emulator; not physical QA"
+}

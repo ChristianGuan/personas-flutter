@@ -1,0 +1,19 @@
+{
+  "tests": 39,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "flutterTestsPassed": 102,
+  "flutterTestsSkipped": 1,
+  "flutterAnalyzeClean": true,
+  "runtimeInstrumentationPassed": 5,
+  "runtimeStorageFailureTest": "actual AtomicFile failure with a file as cache directory; does not fill host/device disk",
+  "iosSimulatorFinalBuild": true,
+  "physicalPhoneTouched": false,
+  "backendRerun": "unchanged; phase1 results5backend6dashboard remain valid",
+  "actualRelease16KBPassed": true,
+  "actualOsLimitedSubsetPassed": true,
+  "actualOsRevocationPassed": true,
+  "finalDirect20to21UpgradePassed": true,
+  "emulatorsStoppedAtCompletion": true
+}

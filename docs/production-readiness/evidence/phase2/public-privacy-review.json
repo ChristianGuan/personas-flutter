@@ -1,0 +1,13 @@
+{
+  "url": "https://halladin.cloud/privacidad",
+  "httpStatus": 200,
+  "retrievedDate": "2026-11-30",
+  "bodySha256": "2ff3b755f7d5c09755e9714fb4421ceb5e8f467658ebeb17d0851d7c5d93acc4",
+  "reviewedStatements": [
+    "local photos/crops/face representations",
+    "optional usage telemetry without photos, album names, paths or facial representations",
+    "consent withdrawal clears pending events and retries server deletion",
+    "individual analytics maximum30days via maintenance"
+  ],
+  "limits": "Public wording agrees with reviewed contract; production scheduled maintenance and Play declarations require owner external verification; no legal compliance certification"
+}

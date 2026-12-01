@@ -19,3 +19,5 @@ Para muerte de proceso: iniciar coldsearch, esperar snapshot nativo active=true 
 Para el candidato oficial usar tools/flutter.sh build appbundle con el entry point predeterminado, sin init.gradle ni QA target; verificar package co.local.personas y ausencia de fixtures/probe mediante verify_internal_candidate.py.
 
 En UI automation elegir el botón `Cerrar acciones`, no la barrera `Cerrar acciones de fotos`: la barrera abarca toda la pantalla y su centro puede coincidir con una acción del menú. ui.py desambigua nodos semánticos duplicados seleccionando el único clicable.
+
+El dump elimina su XML anterior antes de obtener otro: un error de accesibilidad del AVD no puede reutilizar una jerarquía antigua como evidencia. Cuando ocurra, inspeccionar una captura nueva y registrar la limitación del entorno.

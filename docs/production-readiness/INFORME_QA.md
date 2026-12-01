@@ -1,17 +1,26 @@
-# QA
+# QA — Fase2
 
-Base: 90 pruebas Flutter aprobadas, 1 omitida; analizador sin incidencias. Backend compila; inicialmente 2/5 pruebas ejecutadas y 3 omitidas por falta de TEST_DATABASE_URL. JVM Android: 33 pruebas, sin fallos. Swift frontend parse aprobado para PhotoStore/PhotosBridge; no equivale a typecheck, build ni ejecución iOS.
+## Automatización verificada
 
-Nuevas pruebas: límites de fecha en puente y refresh, retorno a álbum completo, fechas inválidas/error de consulta, 20000 identificadores con duplicados y eventos ajenos, selector de periodo visible con cero resultados. La consulta MediaStore se probó posteriormente en emulador API36/16KB; PhotoKit sigue pendiente de dispositivo.
+- Flutter102aprobadas/1omitida, analyze limpio con Dart final. JVM39aprobadas, cero fallos.
+- Android pipeline72escenarios completos,36pares con decisiones iguales,0errores y presupuestos respetados; no son72tests unitarios. Precisión con400originales AT&T sin cambios de modelo/umbrales: evaluación1ref179TP/1FN/0FP,2refs160TP/0FN/0FP,4refs120TP/0FN/0FP; identidad de evaluación separada de calibración, pero dataset/protocolo ya conocido, no validación ciega ni de edades/grupos reales.
+- Android nativo: corrupto, eliminado durante procesamiento, SecurityException inyectada (no confundir con revocación OS), cancelación a3sin eventos tardíos, búsqueda posterior y aliases expulsados.5pruebas finales de runtime: publicación enMain tras cancelación, cancelación repetida durante escritura, fallo de persistencia y liberación, nueva ejecución, fallo real de AtomicFile visible al usuario. El test de destino inválido verifica el camino de error sin llenar disco.
+- Muerte real de proceso de app Flutter profile:400/5000eventos recuperados, cancelado/inactivo, referencia caducada y mensaje. No cierre limpio simulado. Progreso perdido desde último checkpoint es posible; parciales no se marcan completos.
+- Fechas Android2tests reales de MediaStore: límites, rango vacío, vuelta a completo, EXIF y fallback DATE_ADDED cuando DATE_TAKEN es0.
+- TLS host con servicio/controller/SQLite/transporte real: respeta consentimiento, JSON sin sentinels privados, revocación/borrado; pinning solo dentro del test. No captura de paquetes del APK. Reconocimiento profile sin internet.
+- iOS: build completo final simulador1.0.0+21 correcto; PhotoKit real en simuladores exclusivos full/denied,4imágenes sintéticas, PNGsinEXIF/corrupto/fechas. No firma/archive/dispositivo real.
+- Upgrade firmado real20→21 sin desinstalar, schema3/consentimiento/id/preferencias protegidas/cola preservados; últimos detalles del artefacto final en android-upgrade-20-to-21.json.
+- Formulario HTML14casos: exportar/importarJSON, persistencia, móvil375px,0dependencias/solicitudes externas/errores de página. Navegador QA local, no dependencia del producto.
 
-Pendientes: fallback de metadatos ausentes nativo y PhotoKit; muerte del proceso; revocación; almacenamiento lleno; background; upgrade desde build20; navegación gestual/3 botones; lector de pantalla; Android15 y iOS; precisión con muestras autorizadas y benchmark real. La suite incluye pruebas opt-in: una omitida no es aprobada.
+## Evidencia y límites
 
-Estado de regresión final: **101 pruebas Flutter aprobadas, 1 omitida**, flutter analyze sin incidencias; **33 JVM aprobadas**; **5 backend aprobadas, 0 omitidas** con PostgreSQL17 desechable; **6 dashboard aprobadas**. Sintaxis de tres archivos Swift aprobada. Se probó también recuperación de selección manual tras fallo de acceso y reloj independiente de métricas.
+Evidence phase2 incluye JSON/txt/log y herramientas reproducibles. Datos privados de SQLite/certificados de prueba/capturas con rostros permanecen en .tooling; no se versionan ni se envían. No se usa el teléfono del propietario. Backend sin cambios fase2: se mantienen5tests backend y6dashboard de fase1, sin repetir despliegue ni base productiva.
 
-Ver evidence/ para resultados de este bloque. No se ejecuta instrumentación sobre el teléfono del usuario.
+La matriz de interfaz15/16 está documentada en evidence/phase2/edge-to-edge-qa.json. La advertencia de Play puede incluir llamadas del embedding/plugins; cambios de Dart no garantizan que Console la retire hasta procesar el AAB. Texto200%, teclado y navegación virtual no sustituyen lector de pantalla ni gestos físicos.
 
-Instrumentación Android API36/16KB: **1 test aprobado**, paquete independiente co.local.personas.qa.period, sin reemplazar Halladín ni usar fotos personales. Cuatro JPEG sintéticos con EXIF validado contra MediaStore; comprueba álbum completo, inicio inclusivo, fin exclusivo, rango vacío y retorno a álbum completo. Los fixtures preliminares fallaron por extracción automática de metadatos; se sustituyeron por EXIF real y espera de escaneo. Resultado final en evidence/android-native-date-filter.txt. Reproducir: `python3 tools/android_album_period/run.py --device emulator-5554`; sin --device solo compila.
+## Condiciones para producción
 
-Herramientas Python: 3 pruebas aprobadas (`python3 -m unittest discover -s tools/tests -v`). Avisos persistentes: dependencias Flutter con nuevas versiones incompatibles; Gradle/AGP/Kotlin próximos a perder soporte; APIs de plugins deprecadas/casts sin verificar y SDK XML. No se cambian frameworks durante esta corrección.
+PRUEBAS_USUARIO_FINAL y FORMULARIO_QA: teléfono de gama media, álbum grande real autorizado, precisión grupos/edad/oclusiones/iluminación, limited selection del sistema, revocación durante análisis, compartir solo elegidas, actualización de versión instalada por Play, red/APK, batería/temperatura, background/llamada/bloqueo. No declarar cumplidas por las pruebas sintéticas. iOS tiene backlog independiente y no bloquea automáticamente Android.
 
-Snapshot iOS: typecheck de AnalysisSession aprobado contra SDK iphonesimulator arm64/iOS15 con dobles de BackgroundAnalysis y AnalysisNotifications; valida API de protección de archivos. No equivale a compilar toda la app ni ejecutar PhotoKit. Emulador y PostgreSQL de esta sesión detenidos al terminar; no se borraron bases existentes.
+
+Validación final del APK firmado en Android16/16KB: Photo Picker real, permiso amplio denegado y permiso limitado real a1de3imágenes. MediaStore mostró1foto y la búsqueda mediante el servicio completó1/1con1coincidencia y0errores, incluso con notificaciones denegadas ysin internet. Revocación OS del paquete QA produjo3errores visibles y0coincidencias al intentar las3URI anteriores. Diálogo de fechas/teclado y acciones revisados en el release720×1280; menú accesible corregido revisado a200% en1080×2400 y720×1280. Ver release-runtime-16kb.json, android-os-revocation.json y edge-to-edge-qa.json. Son pruebas de emulador; no sustituyen QA física. Se documentan los ANR del sistema del AVD y sus límites de medición, sin atribuirlos a Halladín.

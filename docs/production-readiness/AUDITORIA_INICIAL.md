@@ -1,3 +1,5 @@
+> Registro de fase1. El estado vigente, las mediciones y el candidato firmado están en [INFORME_FINAL_PRODUCCION](INFORME_FINAL_PRODUCCION.md), [INFORME_RENDIMIENTO](INFORME_RENDIMIENTO.md) y [ADR014](../decisions/014-cache-adaptativa-v1.md). Los pendientes históricos se sustituyen por esos documentos.
+
 # Auditoría inicial — 2026-11-30
 
 Repositorios autorizados: personas-flutter y personas-api-dashboard (privados). El árbol contenedor es histórico y tiene numerosos cambios ajenos; no se incorpora. Rama en ambos: work/production-readiness-v1. Móvil inicialmente limpio; backend con cambios previos en scripts/dashboard-data.mjs, README, dist, tests y directorios locales: preservados.

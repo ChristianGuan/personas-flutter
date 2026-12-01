@@ -1,0 +1,15 @@
+{
+  "nativeCorruptAndMissingFiles": true,
+  "fileDeletedDuringProcessing": true,
+  "permissionExceptionContinues": true,
+  "permissionScope": "injected SecurityException; OS revocation validated separately",
+  "processed": 5,
+  "visibleErrors": 3,
+  "validMatches": 2,
+  "cancelledAt": 3,
+  "lateEvents": 0,
+  "subsequentSearchWorks": true,
+  "clearCacheEntries": 0,
+  "evictedAliasRemoved": true,
+  "encodedVariantEvictsPreviousInTinyCache": true
+}

@@ -1,0 +1,10 @@
+{
+  "realOsPermissionRevocation": true,
+  "method": "pm revoke READ_MEDIA_IMAGES; actual process restart; existing MediaStore URIs",
+  "attempted": 3,
+  "processed": 3,
+  "visibleUnreadableCount": 3,
+  "matches": 0,
+  "busy": false,
+  "scope": "OS revocation followed by a new search; concurrent mid-inference revocation tested by injected SecurityException separately; limited selection remains physical QA"
+}

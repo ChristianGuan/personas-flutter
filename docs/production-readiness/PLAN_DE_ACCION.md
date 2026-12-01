@@ -1,15 +1,16 @@
-# Plan de acción
+# Plan vigente — Fase2
 
-| Prioridad | Trabajo | Criterio de salida |
+| Prioridad | Trabajo | Estado/criterio |
 |---|---|---|
-| P0 | Preservar Git y medir línea base | Ramas independientes; resultados registrados |
-| P0 | Corregir coste de progreso y añadir segmentación | Regresión Flutter y compilación nativa |
-| P0 | Validar caché existente y decidir índice durable | Medir reutilización con >1024 fotos; diseño cifrado validado antes de persistir biometría |
-| P0 | Estabilidad, privacidad, cancelación y métricas offline | Pruebas de controlador, permisos y transporte; integración PostgreSQL aislada |
-| P0 | Benchmark end-to-end y regresión 0.9.3 | Muestras autorizadas, Android/iOS, memoria y precisión comparadas |
-| P1 | Edge-to-edge y accesibilidad | Android 15/16, gestos/3 botones/teclado/texto grande |
-| P1 | Backend y mantenimiento | Compilar, tests HTTP/SQL, retención y borrado sin producción |
-| P0 | Candidato 1.0.0 | Sin P0 abiertos, código libre en Play, firma original, validación 16KB |
-| P2 | Extensiones de monetización | Documentar solamente, sin SDK nuevos |
+| P0 técnico | Benchmark real100–20k y caché | Cerrado:72escenarios,36pares iguales,0errores, presupuesto acotado; ADR014 |
+| P0 técnico | Precisión sin cambiar modelo/umbral | Regresión controlada400originales aprobada; grupos/edades/oclusiones reales requieren propietario |
+| P0 técnico | Cancelación, archivos malos, proceso y almacenamiento | Cerrado automatizable: pipeline crítico, recuperación real,5tests runtime con error AtomicFile visible |
+| P0 técnico | Privacidad/métricas offline | TLS real del servicio aprobado; artefacto revisado, política publicada consistente; tráfico release/hardware y Console externos |
+| P0 técnico | Upgrade y AAB21 | Firmado verificado; cadena de actualización aislada preserva datos; Internal Testing físico pendiente |
+| P1 | UI Android15/16 y accesibilidad | Matriz/evidencia edge-to-edge-qa; completar14pruebas físicas antes de producción |
+| P0 externo | QA y aprobación final Google Play | Propietario carga interno, revisa Console, prueba teléfono/álbumes autorizados y aprueba publicación |
+| iOS independiente | App Store | NO GO: falta dispositivo/limited/background/archive/firma/declaraciones; no bloquea Android |
+| P2 | Índice facial cifrado/híbrido | Aplazado por ADR014, solo si evidencia física lo hace necesario |
+| P2 | Monetización | Sin SDK ni implementación en V1 |
 
-La segmentación precede al índice persistente para reducir trabajo sin introducir almacenamiento biométrico de riesgo. No cambiar umbrales, modelo ni configuración de firma. No generar candidato definitivo mientras falten P0.
+No repetir auditoría,72benchmarks ni pruebas backend sin cambios. No ampliar alcance por deuda no bloqueante. No publicar ni subir automáticamente. Instrucciones exactas, estado y commits en PROGRESS.md.

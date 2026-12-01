@@ -1,0 +1,11 @@
+{
+  "source": "AT&T Laboratories Cambridge, original ORL400 images",
+  "sourcePage": "https://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html",
+  "publishedUseCondition": "When using these images, please give credit to AT&T Laboratories Cambridge.",
+  "credit": "AT&T Laboratories Cambridge",
+  "acquisition": "existing local QA corpus, not scraped from social media",
+  "use": "private local recognition evaluation; never included in release/Git",
+  "load": "unique pixel/encoded derivatives with size/color/banner variations; not20k independent real photos or identities",
+  "accuracy": "separate native regression on original400 controlled frontal grayscale images; historical calibration/evaluation split, not blind or representative of family albums",
+  "limitations": "no claims for age changes, broad demographic fairness or real-world accuracy; page is not a standardized open-source license"
+}
