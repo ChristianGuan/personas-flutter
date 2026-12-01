@@ -10,6 +10,9 @@ class UI:
  def texts(self):return [n.get('text') or n.get('content-desc') for n in self.dump().iter('node') if n.get('text') or n.get('content-desc')]
  def tap(self,label):
   nodes=[n for n in self.dump().iter('node') if n.get('text')==label or n.get('content-desc')==label]
+  if len(nodes)>1:
+   clickable=[n for n in nodes if n.get('clickable')=='true']
+   if len(clickable)==1:nodes=clickable
   if len(nodes)!=1:raise ValueError(f'Expected one visible control {label}, found{len(nodes)}')
   x1,y1,x2,y2=map(int,re.findall(r'\d+',nodes[0].get('bounds')));self.run('shell','input','tap',(x1+x2)//2,(y1+y2)//2)
  def screenshot(self,path):Path(path).write_bytes(self.run('exec-out','screencap','-p'))

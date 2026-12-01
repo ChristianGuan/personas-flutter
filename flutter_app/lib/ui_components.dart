@@ -1783,13 +1783,8 @@ class HalladinResultsMenu extends StatelessWidget {
       surfaceTintColor: Colors.transparent,
       elevation: 14,
       clipBehavior: Clip.antiAlias,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(42),
-          topRight: Radius.elliptical(180, 230),
-          bottomLeft: Radius.circular(40),
-          bottomRight: Radius.elliptical(130, 150),
-        ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(

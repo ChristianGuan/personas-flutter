@@ -49,10 +49,10 @@ Future<void> main() async {
   final count = countFile.existsSync()
       ? int.parse(countFile.readAsStringSync().trim())
       : 1000;
-  final ids = List.generate(
-    count,
-    (i) => File('${folder.path}/$i.jpg').uri.toString(),
-  );
+  final contentIds = File('${folder.path}/ids.json');
+  final ids = contentIds.existsSync()
+      ? List<String>.from(jsonDecode(contentIds.readAsStringSync()) as List)
+      : List.generate(count, (i) => File('${folder.path}/$i.jpg').uri.toString());
   c.addPhotos(ids);
   await File('${folder.path}/initialized').writeAsString('ready');
   final timings = <FrameTiming>[];

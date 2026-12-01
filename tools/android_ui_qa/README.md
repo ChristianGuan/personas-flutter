@@ -17,3 +17,5 @@ scan-N.json mide tiempo de la app completa, /proc/self/io, memoria RSS y FrameTi
 Para muerte de proceso: iniciar coldsearch, esperar snapshot nativo active=true con eventos intermedios, force-stop de este paquete, escribir mode=recover y reabrir. recover.json debe mostrar busy=false, nativeActive=false, cancelled=true, processed parcial y referenceAvailable=false. No usar un cierre limpio para afirmar muerte del proceso. Conservar capturas con rostros solo en .tooling, fuera de Git.
 
 Para el candidato oficial usar tools/flutter.sh build appbundle con el entry point predeterminado, sin init.gradle ni QA target; verificar package co.local.personas y ausencia de fixtures/probe mediante verify_internal_candidate.py.
+
+En UI automation elegir el botón `Cerrar acciones`, no la barrera `Cerrar acciones de fotos`: la barrera abarca toda la pantalla y su centro puede coincidir con una acción del menú. ui.py desambigua nodos semánticos duplicados seleccionando el único clicable.

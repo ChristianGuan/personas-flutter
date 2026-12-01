@@ -53,13 +53,15 @@ class PipelineCriticalTest {
    val prepared=real.prepare(Uri.fromFile(good)){false}
    val encoded=prepared.encodedKey!!
    withContext(worker){engine.matchPrepared(prepared.bitmap!!,Matching.prepare(refs),encoded)}
-   prepared.release();assertTrue(engine.mayReuseEncoded(encoded))
+   assertTrue(engine.mayReuseEncoded(encoded))
+   withContext(worker){engine.matchPrepared(prepared.bitmap!!,Matching.prepare(refs),"qa-second-encoding")}
+   prepared.release();assertFalse(engine.mayReuseEncoded(encoded));assertTrue(engine.mayReuseEncoded("qa-second-encoding"))
    val blank=Bitmap.createBitmap(32,32,Bitmap.Config.ARGB_8888)
    try {withContext(worker){engine.matchPrepared(blank,Matching.prepare(refs),"qa-blank-encoded")}} finally {blank.recycle()}
-   assertFalse("Evicted detections must drop their encoded hint",engine.mayReuseEncoded(encoded))
+   assertFalse("Evicted detections must drop their encoded hint",engine.mayReuseEncoded("qa-second-encoding"))
    withContext(worker){engine.clearAnalysisCache()};assertEquals(0L,engine.cacheDiagnostics().getValue("entries"))
    val report=JSONObject().put("nativeCorruptAndMissingFiles",true).put("fileDeletedDuringProcessing",true).put("permissionExceptionContinues",true).put("permissionScope","injected SecurityException; OS revocation validated separately")
-    .put("processed",completed).put("visibleErrors",errors).put("validMatches",matches).put("cancelledAt",processed).put("lateEvents",0).put("subsequentSearchWorks",true).put("clearCacheEntries",0).put("evictedAliasRemoved",true)
+    .put("processed",completed).put("visibleErrors",errors).put("validMatches",matches).put("cancelledAt",processed).put("lateEvents",0).put("subsequentSearchWorks",true).put("clearCacheEntries",0).put("evictedAliasRemoved",true).put("encodedVariantEvictsPreviousInTinyCache",true)
    inst.sendStatus(0,Bundle().apply{putString("metrics",report.toString())})
   }finally {worker.close();dir.deleteRecursively()}
  }
