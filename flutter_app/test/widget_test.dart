@@ -577,6 +577,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(c.album?.id, 'a');
       expect(c.photos, ['one', 'two']);
+      // Selecting an album opens the period dialog; closing it keeps the
+      // full album selected.
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(c.photos, ['one', 'two']);
       await tester.tap(find.text('Cambiar foto'));
       await tester.pumpAndSettle();
       expect(c.page, StepPage.reference);

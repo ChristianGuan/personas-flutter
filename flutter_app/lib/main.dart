@@ -728,7 +728,16 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
                   'Álbum ${album.name}, ${album.count} fotos${active ? ', seleccionado' : ''}',
               child: SelectionSurface(
                 selected: active,
-                onTap: c.loadingAlbums ? null : () => c.selectAlbum(album),
+                onTap: c.blocked || c.loadingAlbums
+                    ? null
+                    : () async {
+                        await c.selectAlbum(album);
+                        if (!mounted ||
+                            c.libraryError ||
+                            c.album?.id != album.id)
+                          return;
+                        await AlbumPeriod.showPicker(context, c);
+                      },
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

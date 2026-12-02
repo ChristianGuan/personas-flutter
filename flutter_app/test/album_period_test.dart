@@ -121,7 +121,13 @@ void main() {
       );
       await tester.tap(find.text('Elegir periodo ▾'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(label));
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(label).last);
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+      expect(c.fromDate, isNull);
+      await tester.tap(find.text('Aplicar'));
       await tester.pumpAndSettle();
       expect(c.fromDate, isNotNull);
       expect(c.untilDate!.isAfter(c.fromDate!), true);
@@ -143,7 +149,11 @@ void main() {
     expect(find.textContaining('No hay fotos'), findsOneWidget);
     await tester.tap(find.text('Elegir periodo ▾'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Álbum completo'));
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Álbum completo').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aplicar'));
     await tester.pumpAndSettle();
     expect(c.fromDate, null);
   });
