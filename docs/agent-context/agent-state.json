@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "project": "Halladin",
-  "updatedAt": "2026-12-02T17:40:00-05:00",
+  "updatedAt": "2026-12-02T17:50:00-05:00",
   "lastAgent": "claude-code",
-  "activeAgent": "claude-code",
-  "status": "IN_PROGRESS",
+  "activeAgent": null,
+  "status": "WAITING_OWNER",
   "currentTask": {
-    "id": "HAL-016",
-    "description": "Instalar en el teléfono del propietario (CPH2637) una release local firmada con HAL-011 para pruebas (no es el candidato AAB 21)",
-    "progress": "Teléfono tenía build intermedia de Codex 1.0.0+21 firmada con la upload key (instalada por adb el 01-12). Usuario eligió la última versión con diálogo. Compilando.",
-    "lastCheckpoint": "2026-12-02T17:40:00-05:00",
-    "nextAction": "build apk --release, verificar firma, adb install -r (sin desinstalar), abrir app"
+    "id": "HAL-003",
+    "description": "Analizar resultados de QA física del propietario y abrir tareas por fallo crítico",
+    "progress": "Teléfono del propietario con release local de prueba 1.0.0+21 (HAL-011, SHA 55be2547…), no el candidato AAB 21.",
+    "lastCheckpoint": "2026-12-02T17:50:00-05:00",
+    "nextAction": "Esperar resultados de pruebas del propietario; decidir HAL-015 (AAB 21 tal cual o build 22)."
   },
   "repositories": {
     "mobile": {
@@ -69,8 +69,16 @@
     "HAL-014: push no autorizado"
   ],
   "handoff": {
-    "ready": false,
-    "reason": "Claude instalando build de prueba en el teléfono",
-    "updatedAt": "2026-12-02T17:40:00-05:00"
+    "ready": true,
+    "reason": "Build de prueba instalada en el teléfono; esperando pruebas del propietario",
+    "updatedAt": "2026-12-02T17:50:00-05:00"
+  },
+  "phone": {
+    "model": "CPH2637",
+    "android": 36,
+    "installed": "release local de prueba 1.0.0+21 desde 78896a3 (incluye HAL-011)",
+    "apkSha256": "55be2547905004845164a471cf1dbf381aaac06c9f7d4792536d7c022f0bd317",
+    "installedAt": "2026-12-02",
+    "isOfficialCandidate": false
   }
 }

@@ -15,6 +15,8 @@ Entorno host: macOS ARM64, Flutter 3.47.7 (`IA_FOTOS/.tooling/flutter`), Dart 3.
 
 Logs locales (fuera de Git, pueden borrarse): scratchpad de la sesión de Claude (`analyze*.txt`, `test*.txt`).
 
+| Instalación en teléfono CPH2637 | `adb install -r` release local `55be2547…` | `78896a3` | Actualización OK, datos conservados (firstInstallTime intacto), arranque sin crashes. No es QA funcional |
+
 ## Resultados heredados (Codex, fase 2, 30-11-2026) — no repetidos
 
 | Tipo | Resultado | Evidencia |

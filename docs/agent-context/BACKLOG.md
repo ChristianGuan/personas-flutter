@@ -15,6 +15,7 @@ Estados: PENDING · IN_PROGRESS · BLOCKED · REVIEW · COMPLETED.
 | HAL-013 | Versionar el contexto multiagente en el repo activo y dejar accesos en la raíz del workspace | P1 | COMPLETED | — | Protocolo encontrable desde `IA_FOTOS/` y desde `repos/personas-flutter/` | `repos/personas-flutter/AGENTS.md`, `IA_FOTOS/AGENTS.md`, `IA_FOTOS/CLAUDE.md` | Claude |
 | HAL-014 | Push de `work/production-readiness-v1` (commits locales de 02-12) | P2 | BLOCKED (autorización) | — | Rama remota actualizada | — | Usuario |
 | HAL-015 | Decidir si HAL-011 va en una build 22 antes de producción o tras la QA del AAB 21 | P1 | PENDING | Propietario | Decisión registrada en DECISIONS | — | Propietario |
+| HAL-016 | Instalar build de prueba con HAL-011 en el teléfono del propietario | P1 | COMPLETED | — | Actualización sin pérdida de datos; app abre | WORKLOG 02-12 17:50 | Claude |
 | HAL-020 | iOS: dispositivo real, acceso limitado, background/bloqueo/llamada, protección de archivos | P1 | PENDING | Firma iOS renovada | Evidencia física por caso | `BACKLOG_IOS.md` | — |
 | HAL-021 | iOS: firma Distribution, App Group, Share Extension, archive y App Privacy | P1 | BLOCKED (cuenta Apple del propietario) | HAL-020 | Archive firmado validado | — | Propietario |
 | HAL-030 | Infra: backup cifrado + restauración ensayada, monitoreo/salud, scheduler externo de retención | P1 | PENDING | — | Checklist fase 3 de `lanzamiento-startup/07` con evidencia | — | — |
