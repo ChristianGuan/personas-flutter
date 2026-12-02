@@ -1,5 +1,11 @@
 # Bitácora (más reciente arriba; no borrar entradas)
 
+## 2026-12-02 17:50 — Claude Code — Instalación en teléfono (HAL-016)
+
+- Teléfono CPH2637 tenía build intermedia de Codex (1.0.0+21, adb 01-12, upload key). Usuario eligió "última versión con diálogo".
+- `./tools/flutter.sh build apk --release --dart-define=ANALYTICS_API_URL=https://halladin.cloud` desde `78896a3`; firma verificada `c0e32c9d…`, no depurable, contiene HAL-011; SHA `55be2547905004845164a471cf1dbf381aaac06c9f7d4792536d7c022f0bd317`.
+- Sin análisis activo → `adb install -r` (actualización, datos preservados), app lanzada, sin crashes.
+
 ## 2026-12-02 (tarde) — Claude Code — Cierre HAL-011 y versionado del contexto
 
 - Usuario confirmó el diálogo automático y delegó el resto ("haz lo que sea mejor").
