@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "project": "Halladin",
+  "updatedAt": "2026-12-02T17:25:00-05:00",
+  "lastAgent": "claude-code",
+  "activeAgent": null,
+  "status": "WAITING_OWNER",
+  "currentTask": {
+    "id": "HAL-003",
+    "description": "Analizar el JSON de QA física del propietario y abrir tareas por cada fallo crítico",
+    "progress": "No iniciado: depende de HAL-001/HAL-002 (propietario)",
+    "lastCheckpoint": "2026-12-02T17:25:00-05:00",
+    "nextAction": "Esperar JSON exportado de FORMULARIO_QA.html; propietario decide HAL-015 (AAB 21 tal cual o build 22 con HAL-011)."
+  },
+  "repositories": {
+    "mobile": {
+      "path": "repos/personas-flutter",
+      "branch": "work/production-readiness-v1",
+      "lastCommit": "see git log (4efc590 + docs commit)",
+      "workingTreeClean": true,
+      "uncommitted": [],
+      "unpushedCommits": true
+    },
+    "backend": {
+      "path": "repos/personas-api-dashboard",
+      "branch": "work/production-readiness-v1",
+      "lastCommit": "b917f5b",
+      "workingTreeClean": false,
+      "note": "Cambios del usuario de oct-2026 en dashboard/README/scripts y carpetas deploy/public/.tooling sin confirmar: preservar."
+    },
+    "workspaceRoot": {
+      "path": ".",
+      "branch": "work/analytics-integration",
+      "lastCommit": "69203ff",
+      "workingTreeClean": false,
+      "note": "Monorepo histórico; no incorporar ni limpiar. Aloja accesos AGENTS.md y CLAUDE.md (sin versionar) que apuntan a repos/personas-flutter."
+    }
+  },
+  "git": {
+    "branch": "work/production-readiness-v1",
+    "lastCommit": "see git log",
+    "workingTreeClean": true
+  },
+  "release": {
+    "version": "1.0.0+21",
+    "playMaxVersionCodeUsed": 20,
+    "candidateAab": "repos/personas-flutter/.tooling/release-21/halladin-1.0.0-21-internal.aab",
+    "candidateAabSha256": "483fd3af800c0ddd7c0ec707c0c4db840a05f85305f730d1620256ae3fe27102",
+    "candidateSourceCommit": "7b2101b",
+    "android": "CONDITIONAL_GO_INTERNAL_TESTING",
+    "ios": "NO_GO",
+    "production": "NO_GO"
+  },
+  "validation": {
+    "lastExecutedAt": "2026-12-02T17:15:00-05:00",
+    "scope": "flutter analyze + flutter test + verificación visual HAL-011 en emulador QA",
+    "passed": 132,
+    "failed": 0,
+    "skipped": 1,
+    "pending": [
+      "14 pruebas físicas del propietario (FORMULARIO_QA)",
+      "Revisión Play Console del AAB 21",
+      "HAL-011 en teléfono físico con álbum real",
+      "iOS: dispositivo, firma, archive"
+    ]
+  },
+  "blockers": [
+    "HAL-001/HAL-002/HAL-004/HAL-005: dependen del propietario",
+    "HAL-014: push no autorizado"
+  ],
+  "handoff": {
+    "ready": true,
+    "reason": "HAL-011 y HAL-013 completadas; esperando acciones del propietario",
+    "updatedAt": "2026-12-02T17:25:00-05:00"
+  }
+}
