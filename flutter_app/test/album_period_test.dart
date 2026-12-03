@@ -104,14 +104,17 @@ void main() {
     },
   );
 
+  Finder inSheet(Finder matching) =>
+      find.descendant(of: find.byType(PeriodSheet), matching: matching);
+
   for (final label in [
     'Últimos 7 días',
     'Últimos 30 días',
     'Últimos 3 meses',
     'Últimos 6 meses',
-    'Año actual',
+    'Este año',
   ]) {
-    testWidgets('period menu applies $label without starting recognition', (
+    testWidgets('period sheet applies $label without starting recognition', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -119,15 +122,14 @@ void main() {
           home: Scaffold(body: AlbumPeriod(controller: c)),
         ),
       );
-      await tester.tap(find.text('Elegir periodo ▾'));
+      await tester.tap(find.text('Cambiar periodo'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.ensureVisible(inSheet(find.text(label)));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text(label).last);
-      await tester.tap(find.text(label).last);
+      await tester.tap(inSheet(find.text(label)));
       await tester.pumpAndSettle();
       expect(c.fromDate, isNull);
-      await tester.tap(find.text('Aplicar'));
+      await tester.tap(inSheet(find.text('Usar 1 foto')));
       await tester.pumpAndSettle();
       expect(c.fromDate, isNotNull);
       expect(c.untilDate!.isAfter(c.fromDate!), true);
@@ -136,7 +138,7 @@ void main() {
     });
   }
 
-  testWidgets('empty filtered albums still expose full album choice', (
+  testWidgets('empty filtered albums still expose the full album choice', (
     tester,
   ) async {
     bridge.handlers['albumPhotos'] = (_) async => <String>[];
@@ -147,14 +149,22 @@ void main() {
       ),
     );
     expect(find.textContaining('No hay fotos'), findsOneWidget);
-    await tester.tap(find.text('Elegir periodo ▾'));
+    bridge.handlers['albumPhotos'] = (args) async =>
+        args!.containsKey('fromMs') ? <String>[] : ['old'];
+    await tester.tap(find.text('Cambiar periodo'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.tap(inSheet(find.text('Todo el álbum')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Álbum completo').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Aplicar'));
+    await tester.tap(inSheet(find.text('Usar 1 foto')));
     await tester.pumpAndSettle();
     expect(c.fromDate, null);
+    expect(c.photos, ['old']);
+  });
+
+  test('photo counts are grouped and singular', () {
+    expect(photoCount(1), '1 foto');
+    expect(photoCount(0), '0 fotos');
+    expect(photoCount(20000), '20.000 fotos');
+    expect(photoCount(1234567), '1.234.567 fotos');
   });
 }

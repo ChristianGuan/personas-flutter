@@ -154,6 +154,12 @@ final class PhotosBridge: NSObject, FlutterPlugin, FlutterStreamHandler, PHPicke
                     }
                 } catch { DispatchQueue.main.async { request.finish(.failure(error)) } }
             }}}
+        case "referenceDecision":
+            guard let face = args["face"] as? String, let faces = args["faces"] as? [String], !faces.isEmpty else { fail(result, photoError("Referencia no válida.")); return }
+            worker.async {
+                do { self.reply(result, try self.getEngine().referenceDecision(face, against: faces)) }
+                catch { self.fail(result, error) }
+            }
         case "releaseReference": if let token = args["token"] as? String { worker.async { self.engine?.releaseReference(token) } }; result(nil)
         case "image":
             guard let id = args["id"] as? String else { fail(result, photoError("Fotografía no válida.")); return }

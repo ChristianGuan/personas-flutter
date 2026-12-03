@@ -41,6 +41,12 @@ void main() {
     c.dispose();
     await bridge.stream.close();
   });
+
+  Finder inSheet(Finder matching) =>
+      find.descendant(of: find.byType(PeriodSheet), matching: matching);
+  Finder useButton() => inSheet(find.textContaining('Usar '));
+  int albumQueries() => bridge.calls.where((e) => e.$1 == 'albumPhotos').length;
+
   Future<void> open(WidgetTester tester) async {
     await tester.pumpWidget(PersonasApp(controller: c));
     await tester.pumpAndSettle();
@@ -64,263 +70,269 @@ void main() {
     }
     await tester.tap(find.text('Elegir álbum'));
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byType(PeriodSheet), findsOneWidget);
   }
 
-  Future<void> choose(WidgetTester tester, String label) async {
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+  Future<void> select(WidgetTester tester, String label) async {
+    await tester.ensureVisible(inSheet(find.text(label)));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text(label).last);
-    await tester.tap(find.text(label).last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Aplicar'));
+    await tester.tap(inSheet(find.text(label)));
     await tester.pumpAndSettle();
   }
+
+  Future<void> apply(WidgetTester tester) async {
+    await tester.tap(useButton());
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('sheet shows a visual card with a live count per period', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(find.text('¿Qué fotos quieres analizar?'), findsOneWidget);
+    for (final option in [...quickPeriods, ...customPeriods]) {
+      expect(inSheet(find.text(option.title)), findsOneWidget);
+    }
+    expect(inSheet(find.text('4 fotos')), findsOneWidget); // all
+    expect(inSheet(find.text('Usar 4 fotos')), findsOneWidget);
+    expect(inSheet(find.text('Elige el año')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   for (final label in [
-    'Álbum completo',
+    'Todo el álbum',
     'Últimos 7 días',
     'Últimos 30 días',
     'Últimos 3 meses',
     'Últimos 6 meses',
-    'Año actual',
+    'Este año',
   ]) {
-    testWidgets('full app automatically opens and applies $label', (
+    testWidgets('choosing an album opens the sheet and applies $label', (
       tester,
     ) async {
       await open(tester);
-      await choose(tester, label);
-      if (label == 'Álbum completo') {
+      await select(tester, label);
+      await apply(tester);
+      if (label == 'Todo el álbum') {
         expect(c.fromDate, isNull);
         expect(c.photos.length, 4);
       } else {
         expect(c.fromDate, isNotNull);
         expect(c.photos, contains('photo2'));
         expect(c.photos, isNot(contains('photo0')));
-        if (label != 'Año actual') expect(c.photos, isNot(contains('photo3')));
+        if (label != 'Este año') expect(c.photos, isNot(contains('photo3')));
       }
       expect(c.libraryError, false);
+      expect(find.byType(PeriodSheet), findsNothing);
       expect(tester.takeException(), isNull);
       expect(bridge.calls.where((e) => e.$1 == 'search'), isEmpty);
       await tester.pumpWidget(const SizedBox());
     });
   }
-  for (final label in ['Seleccionar año', 'Seleccionar mes']) {
-    testWidgets('full app $label opens picker and applies exact dates', (
+
+  void onlyJanuary2020() => bridge.handlers['albumPhotos'] = (args) async {
+    final from = args!['fromMs'] as int?;
+    final until = args['untilMs'] as int?;
+    final t = DateTime(2020, 1, 15).millisecondsSinceEpoch;
+    return [
+      if ((from == null || t >= from) && (until == null || t < until)) 'photo0',
+    ];
+  };
+
+  for (final (label, expectedFrom, expectedUntil) in [
+    ('Un año', DateTime(2020), DateTime(2021)),
+    ('Un mes', DateTime(2020), DateTime(2020, 2)),
+  ]) {
+    testWidgets('$label opens a calendar on the album photos, no typing', (
       tester,
     ) async {
+      onlyJanuary2020();
       await open(tester);
-      await choose(tester, label);
+      await select(tester, label);
       expect(find.byType(DatePickerDialog), findsOneWidget);
-      await tester.tap(find.text('${today.year - 1}'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.edit_outlined));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byType(TextField).last,
-        '15/02/${today.year - 1}',
-      );
+      expect(find.byIcon(Icons.edit_outlined), findsNothing);
+      expect(find.byType(TextField), findsNothing);
       await tester.tap(find.text('Aplicar periodo'));
       await tester.pumpAndSettle();
-      expect(
-        c.fromDate,
-        DateTime(today.year - 1, label == 'Seleccionar año' ? 1 : 2),
-      );
-      expect(
-        c.untilDate,
-        label == 'Seleccionar año'
-            ? DateTime(today.year)
-            : DateTime(today.year - 1, 3),
-      );
+      expect(inSheet(find.text('1 foto')), findsWidgets);
+      await apply(tester);
+      expect(c.fromDate, expectedFrom);
+      expect(c.untilDate, expectedUntil);
+      expect(c.photos, ['photo0']);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
   }
-  testWidgets('full app range picker applies inclusive final day', (
+
+  testWidgets('range calendar starts on the album photos, inclusive end', (
     tester,
   ) async {
+    onlyJanuary2020();
     await open(tester);
-    await choose(tester, 'Rango personalizado');
+    expect(inSheet(find.textContaining('Fotos de ')), findsOneWidget);
+    await select(tester, 'Entre fechas');
     expect(find.byType(DateRangePickerDialog), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.edit_outlined));
-    await tester.pumpAndSettle();
-    final fields = find.byType(TextField);
-    await tester.enterText(fields.at(0), '01/02/${today.year - 1}');
-    await tester.enterText(fields.at(1), '15/02/${today.year - 1}');
+    expect(find.byIcon(Icons.edit_outlined), findsNothing);
+    expect(find.byType(TextField), findsNothing);
     await tester.tap(find.text('Aplicar periodo'));
     await tester.pumpAndSettle();
-    expect(c.fromDate, DateTime(today.year - 1, 2));
-    expect(c.untilDate, DateTime(today.year - 1, 2, 16));
+    await apply(tester);
+    expect(c.fromDate, DateTime(2020));
+    expect(c.untilDate, DateTime(2020, 2));
+    expect(c.photos, ['photo0']);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('empty 7 days explains blocked search and full album recovers', (
+
+  testWidgets('an empty chosen period says where the photos are', (
     tester,
   ) async {
+    onlyJanuary2020();
+    await open(tester);
+    await tester.tap(inSheet(find.text('Cancelar')));
+    await tester.pumpAndSettle();
+    // A saved custom period without photos (e.g. October) reopens as chosen.
+    c.fromDate = DateTime(2021, 10);
+    c.untilDate = DateTime(2021, 11);
+    await tester.ensureVisible(find.text('Cambiar periodo'));
+    await tester.tap(find.text('Cambiar periodo'));
+    await tester.pumpAndSettle();
+    expect(inSheet(find.text('Este periodo no tiene fotos')), findsOneWidget);
+    final hint = inSheet(find.textContaining('Este álbum tiene fotos de '));
+    expect(hint, findsOneWidget);
+    expect(inSheet(find.textContaining('Fotos de ')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('empty periods are marked and cannot be chosen', (tester) async {
     bridge.handlers['reference'] = (args) async => reference(args!['id']);
     await c.useReference('reference');
     c.page = StepPage.albums;
     bridge.handlers['albumPhotos'] = (args) async =>
         args!.containsKey('fromMs') ? <String>[] : ['old-photo'];
     await open(tester);
-    await choose(tester, 'Últimos 7 días');
-    expect(c.photos, isEmpty);
-    expect(c.canSearch, false);
-    expect(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.textContaining('No hay fotos en este periodo.'),
-      ),
-      findsOneWidget,
-    );
-    expect(find.byType(AlertDialog), findsOneWidget);
-    await tester.tap(find.text('Elegir álbum completo'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Aplicar'));
-    await tester.pumpAndSettle();
+    expect(inSheet(find.text('Sin fotos')), findsNWidgets(5));
+    await select(tester, 'Últimos 7 días');
+    expect(inSheet(find.text('Usar 1 foto')), findsOneWidget);
+    await apply(tester);
     expect(c.photos, ['old-photo']);
     expect(c.fromDate, isNull);
     expect(c.canSearch, true);
-    expect(find.byType(AlertDialog), findsNothing);
     await c.search();
     expect(bridge.calls.lastWhere((e) => e.$1 == 'search').$2!['ids'], [
       'old-photo',
     ]);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('query error is visible and retry recovers', (tester) async {
+
+  testWidgets('apply error stays visible in the sheet and retry recovers', (
+    tester,
+  ) async {
     await open(tester);
+    await select(tester, 'Últimos 7 días');
     bridge.handlers['albumPhotos'] = (_) async =>
         throw StateError('access revoked');
-    await choose(tester, 'Últimos 7 días');
+    await apply(tester);
     expect(c.libraryError, true);
     expect(
-      find.textContaining('No pudimos consultar las fotos.'),
+      inSheet(find.textContaining('No pudimos consultar')).hitTestable(),
       findsOneWidget,
     );
-    expect(find.byType(AlertDialog), findsOneWidget);
     bridge.handlers['albumPhotos'] = (_) async => ['recovered'];
-    await tester.tap(find.text('Aplicar'));
-    await tester.pumpAndSettle();
+    await apply(tester);
     expect(c.photos, ['recovered']);
     expect(c.libraryError, false);
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(PeriodSheet), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('pending query prevents duplicate apply', (tester) async {
+
+  testWidgets('pending apply prevents a duplicate query', (tester) async {
     await open(tester);
+    final before = albumQueries();
     final pending = Completer<List<String>>();
     bridge.handlers['albumPhotos'] = (_) => pending.future;
-    await tester.tap(find.text('Aplicar'));
+    await tester.tap(useButton());
     await tester.pump();
-    await tester.tap(find.text('Aplicar'));
+    expect(inSheet(find.text('Aplicando…')), findsOneWidget);
+    await tester.tap(inSheet(find.text('Aplicando…')));
     await tester.pump();
-    expect(bridge.calls.where((e) => e.$1 == 'albumPhotos').length, 2);
+    expect(albumQueries(), before + 1);
     pending.complete(['finished']);
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(PeriodSheet), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
-  for (final label in [
-    'Seleccionar año',
-    'Seleccionar mes',
-    'Rango personalizado',
-  ]) {
-    testWidgets('cancelling $label preserves dates and photos', (tester) async {
+
+  for (final label in ['Un año', 'Un mes', 'Entre fechas']) {
+    testWidgets('cancelling the $label calendar keeps the selection', (
+      tester,
+    ) async {
       await open(tester);
       final before = List<String>.of(c.photos);
-      final calls = bridge.calls.where((e) => e.$1 == 'albumPhotos').length;
-      await choose(tester, label);
+      final queries = albumQueries();
+      await select(tester, label);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
+      expect(find.byType(PeriodSheet), findsOneWidget);
+      expect(inSheet(find.text('Usar 4 fotos')), findsOneWidget);
       expect(c.fromDate, isNull);
       expect(c.photos, before);
-      expect(bridge.calls.where((e) => e.$1 == 'albumPhotos').length, calls);
-      expect(find.byType(AlertDialog), findsOneWidget);
-      await tester.tap(find.text('Cancelar'));
-      await tester.pumpAndSettle();
+      expect(albumQueries(), queries);
       await tester.pumpWidget(const SizedBox());
     });
   }
-  testWidgets('cancelling dropdown choice does not apply it', (tester) async {
+
+  testWidgets('Cancelar closes the sheet without applying the choice', (
+    tester,
+  ) async {
     await open(tester);
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    final queries = albumQueries();
+    await select(tester, 'Últimos 7 días');
+    await tester.tap(inSheet(find.text('Cancelar')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Últimos 7 días').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancelar'));
-    await tester.pumpAndSettle();
+    expect(find.byType(PeriodSheet), findsNothing);
     expect(c.fromDate, isNull);
     expect(c.photos.length, 4);
-    expect(bridge.calls.where((e) => e.$1 == 'albumPhotos').length, 1);
+    expect(albumQueries(), queries);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('compact dialog supports large text without overflow', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(320, 640);
-    tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-      tester.platformDispatcher.clearTextScaleFactorTestValue();
+
+  for (final size in [const Size(320, 640), const Size(360, 640)]) {
+    testWidgets('200% text keeps cards and action usable at $size', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      await c.selectAlbum(c.albums.single);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(child: AlbumPeriod(controller: c)),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Cambiar periodo'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(useButton().hitTestable(), findsOneWidget);
+      expect(inSheet(find.text('Cancelar')).hitTestable(), findsOneWidget);
+      await select(tester, 'Últimos 7 días');
+      await apply(tester);
+      expect(c.photos, ['photo2']);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
     });
-    await c.selectAlbum(c.albums.single);
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(body: AlbumPeriod(controller: c)),
-      ),
-    );
-    await tester.tap(find.text('Elegir periodo ▾'));
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-    await tester.ensureVisible(find.byType(DropdownButtonFormField<String>));
-    await tester.pumpAndSettle();
-    expect(
-      find.byType(DropdownButtonFormField<String>).hitTestable(),
-      findsOneWidget,
-    );
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-  });
-  testWidgets('large text scrolls empty-period feedback into view', (
-    tester,
-  ) async {
-    // Same logical size as the 720x1280 QA emulator (360x640 dp).
-    tester.view.physicalSize = const Size(720, 1280);
-    tester.view.devicePixelRatio = 2;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-      tester.platformDispatcher.clearTextScaleFactorTestValue();
-    });
-    bridge.handlers['albumPhotos'] = (args) async =>
-        args!.containsKey('fromMs') ? <String>[] : ['old-photo'];
-    await c.selectAlbum(c.albums.single);
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(body: AlbumPeriod(controller: c)),
-      ),
-    );
-    await tester.tap(find.text('Elegir periodo ▾'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byType(DropdownButtonFormField<String>));
-    await tester.pumpAndSettle();
-    await choose(tester, 'Últimos 7 días');
-    expect(tester.takeException(), isNull);
-    final feedback = find.descendant(
-      of: find.byType(AlertDialog),
-      matching: find.textContaining('No hay fotos en este periodo.'),
-    );
-    expect(feedback.hitTestable(), findsOneWidget);
-    final dialog = tester.getRect(find.byType(AlertDialog));
-    expect(tester.getRect(feedback).top, greaterThanOrEqualTo(dialog.top));
-    await tester.pumpWidget(const SizedBox());
-  });
+  }
+
   testWidgets('search receives only photos inside selected dates', (
     tester,
   ) async {
@@ -328,7 +340,8 @@ void main() {
     await c.useReference('reference');
     c.page = StepPage.albums;
     await open(tester);
-    await choose(tester, 'Últimos 7 días');
+    await select(tester, 'Últimos 7 días');
+    await apply(tester);
     expect(c.photos, ['photo2']);
     expect(c.canSearch, true);
     await c.search();

@@ -9,6 +9,7 @@ import 'native_bridge.dart';
 import 'album_period.dart';
 import 'processing_time.dart';
 import 'search_controller.dart';
+import 'reference_guidance.dart';
 import 'photo_widgets.dart';
 import 'app_theme.dart';
 import 'ui_components.dart';
@@ -109,6 +110,24 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) c.resultsPresented();
       });
+    if (!c.blocked &&
+        c.page == StepPage.reference &&
+        c.childPromptPending &&
+        !childOpen) {
+      childOpen = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(childDialog());
+      });
+    }
+    if (!c.blocked &&
+        c.page == StepPage.reference &&
+        c.otherPersonPending &&
+        !otherPersonOpen) {
+      otherPersonOpen = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(otherPersonDialog());
+      });
+    }
     if (!c.blocked && c.incoming.isNotEmpty && !incomingOpen) {
       incomingOpen = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -160,6 +179,30 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
       ),
     );
     if (mounted) setState(() {});
+  }
+
+  bool childOpen = false, otherPersonOpen = false;
+
+  /// Children's faces change fast and look alike: ask instead of guessing age.
+  Future<void> childDialog() async {
+    final answer = await ChildPromptSheet.show(context);
+    childOpen = false;
+    if (!mounted) return;
+    c.answerChildPrompt(
+      child: answer == ChildAnswer.addPhotos || answer == ChildAnswer.keepGoing,
+    );
+    if (answer == ChildAnswer.addPhotos) await c.pickReference(append: true);
+  }
+
+  Future<void> otherPersonDialog() async {
+    final keep = await OtherPersonSheet.show(context, c);
+    otherPersonOpen = false;
+    if (!mounted) return;
+    if (keep == true) {
+      c.keepOtherPerson();
+    } else {
+      c.discardNewestReference();
+    }
   }
 
   Future<void> importDialog() async {
@@ -605,8 +648,9 @@ class _SearchPageState extends State<SearchPage> with WidgetsBindingObserver {
                   const SizedBox(height: 16),
                   HalladinSecondaryAction(
                     title: 'Añadir otra referencia de esta persona',
-                    subtitle:
-                        'Una foto de la misma persona con distinta pose o iluminación puede ayudar.',
+                    subtitle: c.searchingChild
+                        ? 'Con niños conviene usar 3 o 4 fotos distintas. Llevas ${c.examples.length + 1}.'
+                        : 'Una foto de la misma persona con distinta pose o iluminación puede ayudar.',
                     icon: Icons.person_add_alt_1_outlined,
                     onPressed: c.blocked
                         ? null

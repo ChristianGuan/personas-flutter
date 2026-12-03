@@ -115,18 +115,27 @@ bool modelValid(NSString *path,NSString *expected) {
         return @{@"token":token,@"width":@(width),@"height":@(height),@"faces":faces};
     } catch(const std::exception& e) {if(error) *error=nativeError(e);return nil;}
 }
+- (Vector)referenceVector:(NSString *)handle {
+    NSRange separator=[handle rangeOfString:@":" options:NSBackwardsSearch];
+    if(separator.location==NSNotFound) throw std::runtime_error("Invalid reference");
+    auto token=[[handle substringToIndex:separator.location] UTF8String];
+    auto index=[[handle substringFromIndex:separator.location+1] integerValue];
+    auto entry=_references.find(token);
+    if(entry==_references.end() || index<0 || size_t(index)>=entry->second.size()) throw std::runtime_error("Expired reference");
+    return normalize(entry->second[index]);
+}
+- (NSString *)referenceDecision:(NSString *)face against:(NSArray<NSString *> *)faces error:(NSError **)error {
+    try {
+        auto candidate=[self referenceVector:face];float best=-1;
+        for(NSString *handle in faces) best=std::max(best,cosinePrepared([self referenceVector:handle],candidate));
+        if(faces.count==0) throw std::runtime_error("Missing references");
+        return best>=.50f?@"match":best>=.363f?@"review":@"none";
+    } catch(const std::exception& e) {if(error) *error=nativeError(e);return nil;}
+}
 - (BOOL)prepareFaces:(NSArray<NSString *> *)faces error:(NSError **)error {
     try {
         std::vector<Vector> prepared;
-        for(NSString *handle in faces) {
-            NSRange separator=[handle rangeOfString:@":" options:NSBackwardsSearch];
-            if(separator.location==NSNotFound) throw std::runtime_error("Invalid reference");
-            auto token=[[handle substringToIndex:separator.location] UTF8String];
-            auto index=[[handle substringFromIndex:separator.location+1] integerValue];
-            auto entry=_references.find(token);
-            if(entry==_references.end() || index<0 || size_t(index)>=entry->second.size()) throw std::runtime_error("Expired reference");
-            prepared.push_back(normalize(entry->second[index]));
-        }
+        for(NSString *handle in faces) prepared.push_back([self referenceVector:handle]);
         if(prepared.empty()) throw std::runtime_error("Missing references");_prepared=std::move(prepared);return YES;
     } catch(const std::exception& e) {if(error) *error=nativeError(e);return NO;}
 }

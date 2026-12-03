@@ -141,6 +141,16 @@ class PhotosBridge(private val activity: MainActivity,messenger: BinaryMessenger
                     } catch(e: Exception) {error(result,e)}
                 }
             }
+            "referenceDecision" -> {
+                // Only a decision crosses to Dart; embeddings stay native.
+                fun vector(id: String)=Matching.normalize(refs[id.substringBeforeLast(':')]
+                    ?.getOrNull(id.substringAfterLast(':').toInt())?.embedding ?: error("Referencia caducada"))
+                val candidate=vector(call.argument<String>("face")!!)
+                val faces=call.argument<List<String>>("faces")!!
+                require(faces.isNotEmpty())
+                val best=faces.maxOf {id -> vector(id).let {v -> v.indices.sumOf {v[it].toDouble()*candidate[it]}}.toFloat()}
+                result.success(when(Matching.decision(best)) {MatchDecision.MATCH -> "match";MatchDecision.REVIEW -> "review";MatchDecision.NONE -> "none"})
+            }
             "releaseReference" -> {refs.remove(call.argument<String>("token"));result.success(null)}
             "image" -> async(result) {previews.withPermit {withContext(Dispatchers.IO) {
                 val edge=(call.argument<Int>("edge") ?: 512).coerceIn(64,1600)

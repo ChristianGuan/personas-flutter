@@ -126,7 +126,14 @@ Future<void> main() async {
       } else if (value.startsWith('search')) {
         await scan();
       } else if (!c.busy) {
-        if (value == 'albums') {
+        if (value == 'albums-real') {
+          // Real MediaStore albums (grant READ_MEDIA_IMAGES to this QA
+          // package first); tapping an album runs the production flow.
+          c.album = null;
+          c.page = StepPage.albums;
+          await c.refreshAlbums();
+          c.choose(c.chosen!);
+        } else if (value == 'albums') {
           final album = Album(
             'qa',
             'Álbum sintético de prueba',

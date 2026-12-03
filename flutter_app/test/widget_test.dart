@@ -498,7 +498,10 @@ void main() {
             scrollable: find.byType(Scrollable).last,
           );
           expect(find.text('1 seleccionada'), findsOneWidget);
-          expect(find.bySemanticsLabel(RegExp('1 foto seleccionada')), findsOneWidget);
+          expect(
+            find.bySemanticsLabel(RegExp('1 foto seleccionada')),
+            findsOneWidget,
+          );
           final share = find.widgetWithText(TextButton, 'Compartir fotos');
           expect(tester.widget<TextButton>(share).onPressed, isNotNull);
           expect(share.hitTestable(), findsOneWidget);
@@ -577,12 +580,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(c.album?.id, 'a');
       expect(c.photos, ['one', 'two']);
-      // Selecting an album opens the period dialog; closing it keeps the
+      // Selecting an album opens the period sheet; closing it keeps the
       // full album selected.
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.text('¿Qué fotos quieres analizar?'), findsOneWidget);
       await tester.tap(find.text('Cancelar'));
       await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.text('¿Qué fotos quieres analizar?'), findsNothing);
       expect(c.photos, ['one', 'two']);
       await tester.tap(find.text('Cambiar foto'));
       await tester.pumpAndSettle();

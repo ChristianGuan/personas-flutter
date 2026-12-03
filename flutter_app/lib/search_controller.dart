@@ -154,6 +154,24 @@ class SearchController extends ChangeNotifier {
     if (untilDate != null) 'untilMs': untilDate!.millisecondsSinceEpoch,
   };
 
+  /// Number of authorised photos of the current album inside [from, until),
+  /// using the same native metadata query as [filterAlbum] without changing
+  /// the selection. Returns null when the query cannot be completed.
+  Future<int?> countAlbumPeriod(DateTime? from, DateTime? until) async {
+    final current = album;
+    if (_disposed || current == null) return null;
+    try {
+      final ids = await bridge.call<List<Object?>>('albumPhotos', {
+        'id': current.id,
+        if (from != null) 'fromMs': from.millisecondsSinceEpoch,
+        if (until != null) 'untilMs': until.millisecondsSinceEpoch,
+      });
+      return ids?.length ?? 0;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> filterAlbum(DateTime? from, DateTime? until) async {
     if (_disposed || blocked || loadingAlbums || album == null) return;
     if (from != null && until != null && !from.isBefore(until)) return;
@@ -647,6 +665,12 @@ class SearchController extends ChangeNotifier {
         reference = next;
         chosen = next.faces.length == 1 ? next.faces.single : null;
         _appending = append && next.faces.length > 1;
+        otherPersonPending = false;
+        if (!append) childPromptPending = false;
+        if (chosen != null) {
+          _afterFaceChosen(appended: append, changed: true);
+          if (append) unawaited(_checkSamePerson());
+        }
         _resetResults();
         message = next.faces.isEmpty
             ? 'No se encontró un rostro utilizable. Prueba una foto más clara y frontal.'
@@ -669,10 +693,81 @@ class SearchController extends ChangeNotifier {
 
   void choose(Face face) {
     if (blocked || !(reference?.faces.contains(face) ?? false)) return;
-    if (chosen?.id != face.id && !_appending) _feedback.clear();
+    final changedFace = chosen?.id != face.id;
+    final appending = _appending;
+    if (changedFace && !appending) _feedback.clear();
     chosen = face;
     _appending = false;
     _resetResults();
+    _afterFaceChosen(appended: examples.isNotEmpty, changed: changedFace);
+    _changed();
+    if (appending || examples.isNotEmpty) unawaited(_checkSamePerson());
+  }
+
+  /// Ask once per main reference whether the person is a child: children need
+  /// several varied references (KI-018). Age is never inferred from the face.
+  bool childPromptPending = false;
+
+  /// The user said the person is a child; drives a persistent hint.
+  bool searchingChild = false;
+
+  /// The last added reference does not look like the earlier ones.
+  bool otherPersonPending = false;
+
+  void _afterFaceChosen({required bool appended, required bool changed}) {
+    if (!appended && changed) {
+      searchingChild = false;
+      childPromptPending = true;
+    }
+  }
+
+  void answerChildPrompt({required bool child}) {
+    childPromptPending = false;
+    searchingChild = child;
+    _changed();
+  }
+
+  /// Compares the chosen face of the newest reference with the earlier ones
+  /// natively; only a match/review/none decision reaches Dart.
+  Future<void> _checkSamePerson() async {
+    final face = chosen, earlier = examples.map((e) => e.face.id).toList();
+    if (_disposed || face == null || earlier.isEmpty) return;
+    try {
+      final decision = await bridge.call<String>('referenceDecision', {
+        'face': face.id,
+        'faces': earlier,
+      });
+      if (_disposed || chosen?.id != face.id) return;
+      otherPersonPending = decision == 'none';
+      if (otherPersonPending) _changed();
+    } catch (_) {
+      // Without a decision the user keeps the reference, as before.
+    }
+  }
+
+  void keepOtherPerson() {
+    otherPersonPending = false;
+    _changed();
+  }
+
+  /// Drops the newest reference and returns to the previous one.
+  void discardNewestReference() {
+    otherPersonPending = false;
+    if (blocked || examples.isEmpty || reference == null) {
+      _changed();
+      return;
+    }
+    final dropped = reference!;
+    final previous = examples.removeLast();
+    reference = previous.reference;
+    chosen = previous.face;
+    _appending = false;
+    _resetResults();
+    if (dropped.token != reference!.token &&
+        !examples.any((e) => e.reference.token == dropped.token)) {
+      _releaseReference(dropped.token);
+    }
+    message = 'Quitamos esa foto. Conservamos tus referencias anteriores.';
     _changed();
   }
 
@@ -1039,6 +1134,9 @@ class SearchController extends ChangeNotifier {
     searchReference = null;
     searchFace = null;
     examples.clear();
+    childPromptPending = false;
+    searchingChild = false;
+    otherPersonPending = false;
     photos = [];
     album = null;
     fromDate = null;
